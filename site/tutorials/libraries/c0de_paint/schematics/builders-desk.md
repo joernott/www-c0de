@@ -12,7 +12,7 @@ Players share their buildings as schematics: files of Litematica, Create or Axio
 
 - the mods **c0de** and **c0de paint** 0.2.0 or later – c0de paint also on your own computer, because it reads the files there
 - a **trigger block** with a **button** on it, an empty sheet for the program and a **laptop**
-- two schematics in the folder `schematics` of your game folder: the [well](/tutorials/schematics/well.litematic) (a `.litematic` of Litematica) and the [mill](/tutorials/schematics/mill.nbt) (a `.nbt` of Create, with blocks of Create)
+- two schematics in the folder `schematics` of your game folder: the <a href="/tutorials/schematics/well.litematic" download>well</a> (a `.litematic` of Litematica) and the <a href="/tutorials/schematics/mill.nbt" download>mill</a> (a `.nbt` of Create, with blocks of Create)
 - a **chest** with **9 stone bricks**, **16 oak planks**, **8 stripped spruce logs** and **2 oak logs** for the mill
 - a free place of 3 × 3 blocks, 4 high
 - no rights: the mill is built from the chest

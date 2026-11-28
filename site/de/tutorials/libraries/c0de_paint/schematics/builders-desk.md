@@ -12,7 +12,7 @@ Spieler teilen ihre Gebäude als Schematics: Dateien von Litematica, Create oder
 
 - die Mods **c0de** und **c0de paint** ab 0.2.0 – c0de paint auch auf deinem eigenen Computer, weil es die Dateien dort liest
 - einen **Auslöserblock** mit einem **Knopf** darauf, ein leeres Blatt für das Programm und einen **Laptop**
-- zwei Schematics im Ordner `schematics` deines Spielordners: den [Brunnen](/tutorials/schematics/well.litematic) (eine `.litematic` von Litematica) und die [Mühle](/tutorials/schematics/mill.nbt) (eine `.nbt` von Create, mit Blöcken von Create)
+- zwei Schematics im Ordner `schematics` deines Spielordners: den <a href="/tutorials/schematics/well.litematic" download>Brunnen</a> (eine `.litematic` von Litematica) und die <a href="/tutorials/schematics/mill.nbt" download>Mühle</a> (eine `.nbt` von Create, mit Blöcken von Create)
 - eine **Truhe** mit **9 Steinziegeln**, **16 Eichenholzbrettern**, **8 entrindeten Fichtenstämmen** und **2 Eichenstämmen** für die Mühle
 - einen freien Platz von 3 × 3 Blöcken, 4 hoch
 - keine Rechte: Die Mühle wird aus der Truhe gebaut
