@@ -15,12 +15,14 @@
 // every run; <name>[.<case>].received.yaml lists what the mailboxes hold after it, by user and
 // folder, with the parts of every message that matter. Programs that include c0de_paint run with the
 // runner library of c0de paint, whose RENDER_CANVAS writes the blocks it would place to a file;
-// <name>[.<case>].render.yaml is what that file must hold after the run.
+// <name>[.<case>].render.yaml is what that file must hold after the run. They also get a folder of
+// schematics of their own, a fresh copy of tutorials/programs/libraries/paint/schematics for every
+// run (c0de paint 0.2.0); <name>[.<case>].folder.yaml lists the files the folder must hold after it.
 //
 // Usage: node scripts/test-programs.ts [--local <source>=<folder>]... [<part of a file name>...]
 // (needs Java 21 or newer; --local c0de=../../minecraft-c0de uses the runner of a working copy)
 import { spawn } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -32,6 +34,8 @@ import { startTestService, usesApi, usesOpenMeteo, type TestService } from './te
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const programsFolder = join(site, 'tutorials', 'programs')
+// The schematics that the programs of c0de paint find in their folder
+export const schematicsFolder = join(programsFolder, 'libraries', 'paint', 'schematics')
 
 export interface ProgramRun {
   program: string
@@ -42,6 +46,8 @@ export interface ProgramRun {
   received?: string
   // the blocks RENDER_CANVAS places (c0de_paint)
   render?: string
+  // the files of the folder of schematics after the run (c0de_paint)
+  folder?: string
   // The libraries of other mods the program includes (c0de_net/http needs c0de net).
   needs: string[]
 }
@@ -61,6 +67,7 @@ export function plan(folder: string): ProgramRun[] {
       ...(existsSync(`${base}.expected.yaml`) && { expected: `${base}.expected.yaml` }),
       ...(existsSync(`${base}.received.yaml`) && { received: `${base}.received.yaml` }),
       ...(existsSync(`${base}.render.yaml`) && { render: `${base}.render.yaml` }),
+      ...(existsSync(`${base}.folder.yaml`) && { folder: `${base}.folder.yaml` }),
       needs,
     })
     const prefix = `${base.slice(base.lastIndexOf(sep) + 1)}.`
@@ -72,6 +79,7 @@ export function plan(folder: string): ProgramRun[] {
       const options = `${base}.${match[1]}.options.yaml`
       const received = `${base}.${match[1]}.received.yaml`
       const render = `${base}.${match[1]}.render.yaml`
+      const folder = `${base}.${match[1]}.folder.yaml`
       runs.push({
         program,
         case: match[1]!,
@@ -79,6 +87,7 @@ export function plan(folder: string): ProgramRun[] {
         expected: join(dirname(program), file),
         ...(existsSync(received) && { received }),
         ...(existsSync(render) && { render }),
+        ...(existsSync(folder) && { folder }),
         needs,
       })
     }
@@ -169,6 +178,16 @@ function java(args: string[]): Promise<{ status: number | null; stdout: string; 
   })
 }
 
+// compareFolder returns the differences between the files the folder of schematics must hold
+// after a run and the files it holds.
+export function compareFolder(expected: string[], actual: string[]): string[] {
+  const want = [...expected].sort()
+  const got = [...actual].sort()
+  return want.join('\n') === got.join('\n')
+    ? []
+    : [`folder: expected the files ${want.join(', ')}, found ${got.join(', ')}`]
+}
+
 // parseArgs splits the arguments into the programs to run (parts of their paths) and the local
 // working copies (--local <source>=<folder>, like the import), whose runners replace the ones of
 // the releases, e.g. to test the programs against a version of c0de before its release.
@@ -231,9 +250,14 @@ async function main(argv: string[]) {
       }
       const render = join(tmpdir(), `c0de-paint-render-${process.pid}.yaml`)
       rmSync(render, { force: true })
+      const paint = run.needs.includes('c0de_paint')
+      const schematics = paint ? mkdtempSync(join(tmpdir(), 'c0de-paint-schematics-')) : ''
+      if (paint && existsSync(schematicsFolder)) {
+        cpSync(schematicsFolder, schematics, { recursive: true })
+      }
       const jvm = [
         ...(mailRuns.has(run) ? mail!.jvm : api.has(run) ? service!.jvm : []),
-        ...(run.needs.includes('c0de_paint') ? [`-Dc0depaint.render=${render}`] : []),
+        ...(paint ? [`-Dc0depaint.render=${render}`, `-Dc0depaint.schematics=${schematics}`] : []),
       ]
       if (mailRuns.has(run)) await mail!.reset()
       // not spawnSync: the proxy of the test service runs in this process
@@ -262,7 +286,15 @@ async function main(argv: string[]) {
           result = { ...result, status: 1, stdout: `${result.stdout}${problems.join('\n')}\n` }
         }
       }
+      if (result.status === 0 && run.folder) {
+        const expected = parse(readFileSync(run.folder, 'utf-8')) as string[]
+        const problems = compareFolder(expected, readdirSync(schematics))
+        if (problems.length > 0) {
+          result = { ...result, status: 1, stdout: `${result.stdout}${problems.join('\n')}\n` }
+        }
+      }
       rmSync(render, { force: true })
+      if (schematics) rmSync(schematics, { recursive: true, force: true })
       if (result.status === 0) {
         console.log(`ok    ${name}`)
       } else {

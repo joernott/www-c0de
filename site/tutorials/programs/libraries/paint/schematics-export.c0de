@@ -1,0 +1,46 @@
+PROGRAM export
+NOOP
+INCLUDE c0de_paint/cpaint
+INCLUDE c0de_paint/schematics
+NOOP
+FUNCTION export
+    PARAMETER format STRING "litematic"
+BEGIN
+    VARIABLE tower TYPE c0de_paint/cpaint/CANVAS
+    VARIABLE center STRUCT c0de_paint/cpaint/POINT
+    VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+    VARIABLE walls TYPE c0de_paint/cpaint/STYLE
+    VARIABLE inside TYPE c0de_paint/cpaint/STYLE
+    VARIABLE file STRING
+    VARIABLE items HASH INTEGER
+    ASSIGN bricks.id "stone_bricks" ;
+    CALL c0de_paint/cpaint/STYLE_SOLID
+        PARAMETER block bricks ;
+        RESULT result walls
+    CALL c0de_paint/cpaint/STYLE_EMPTY
+        RESULT result inside
+    CALL c0de_paint/cpaint/DRAW_CYLINDER
+        PARAMETER canvas tower ;
+        PARAMETER center center ;
+        PARAMETER r 2 ;
+        PARAMETER h 6 ;
+        PARAMETER direction "+y" ;
+        PARAMETER side_style walls ;
+        PARAMETER fill_style inside ;
+    ASSIGN file "tower." ⊕ format ;
+    CALL c0de_paint/schematics/EXPORT_SCHEMATIC
+        PARAMETER canvas tower ;
+        PARAMETER file file ;
+        PARAMETER overwrite TRUE ;
+    CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+        PARAMETER file file ;
+        RESULT result items
+    CALL CLS
+    CALL PRINT
+        PARAMETER value file ⊕ " needs:" ;
+    EACH id items
+    BEGIN
+        CALL PRINT
+            PARAMETER value items[id] ⊕ " " ⊕ id ;
+    END EACH
+END FUNCTION

@@ -73,7 +73,7 @@ Stell den Auslöserblock an das westliche Ende einer freien Reihe, stelle ihn au
 - **Der Würfel** ist ein [DRAW_BOX](/de/c0de_paint/cpaint/draw_box) von Ecke zu Ecke, 2r − 1 Blöcke breit, mit Kanten aus Quarz und Flächen aus Glas.
 - **[DRAW_DODECAHEDRON](/de/c0de_paint/cpaint/platonic-solids)** mit nur einem Füllstil: Flächen und Kanten nehmen ihn auch, also ist es voll Moos.
 - **[DRAW_ICOSAHEDRON](/de/c0de_paint/cpaint/platonic-solids)** mit einem Linien- und einem Flächenstil: 30 Kanten aus Quarz und 20 Flächen aus Glas.
-- **Kleine Körper sind grob.** Ein Voxel ist ein großer Schritt für einen kleinen Körper: Unter `r` 4 ragen einzelne Voxel der Kanten aus den Flächen. `r` 8 ergibt feine Skulpturen, in einer Reihe von 100 Blöcken. Aber eine Leinwand endet auf jeder Achse bei 127 (die Einstellung `canvasMax`): Mit `r` 10 würde das Ikosaeder bis 128 reichen, und DRAW_ICOSAHEDRON löst [CANVAS_LIMIT](/de/c0de_paint/cpaint/errors) aus – nichts wird gebaut.
+- **Kleine Körper sind grob.** Ein Voxel ist ein großer Schritt für einen kleinen Körper: Unter `r` 4 besteht eine Fläche nur aus wenigen Voxeln, und die Körper sind schwer auseinanderzuhalten. `r` 8 ergibt feine Skulpturen, in einer Reihe von 100 Blöcken. Aber eine Leinwand endet auf jeder Achse bei 255 (die Einstellung `canvasMax`): Mit `r` 20 würde das Ikosaeder bis 256 reichen, und DRAW_ICOSAHEDRON löst [CANVAS_LIMIT](/de/c0de_paint/cpaint/errors) aus – nichts wird gebaut.
 
 Jeder Körper hat eine feste Ausrichtung. Um einen zu drehen, zeichnest du ihn in eine eigene Leinwand und drehst sie mit CANVAS_ROTATE – mehr dazu in [Leinwände umformen](/de/tutorials/libraries/c0de_paint/cpaint/shaping-canvases).
 

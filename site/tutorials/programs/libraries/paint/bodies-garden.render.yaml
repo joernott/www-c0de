@@ -13,12 +13,6 @@ layers:
       - { x: 17, z: -1, block: 'minecraft:quartz_block' }
       - { x: 17, z: 0, block: 'minecraft:quartz_block' }
       - { x: 17, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 21, z: 0, block: 'minecraft:moss_block' }
-      - { x: 22, z: 0, block: 'minecraft:moss_block' }
-      - { x: 23, z: 0, block: 'minecraft:moss_block' }
-      - { x: 27, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 28, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 29, z: 0, block: 'minecraft:quartz_block' }
   - y: 1
     blocks:
       - { x: 3, z: 1, block: 'minecraft:gold_block' }
@@ -39,26 +33,17 @@ layers:
       - { x: 21, z: -1, block: 'minecraft:moss_block' }
       - { x: 21, z: 0, block: 'minecraft:moss_block' }
       - { x: 21, z: 1, block: 'minecraft:moss_block' }
-      - { x: 22, z: -2, block: 'minecraft:moss_block' }
       - { x: 22, z: -1, block: 'minecraft:moss_block' }
       - { x: 22, z: 0, block: 'minecraft:moss_block' }
       - { x: 22, z: 1, block: 'minecraft:moss_block' }
-      - { x: 22, z: 2, block: 'minecraft:moss_block' }
       - { x: 23, z: -1, block: 'minecraft:moss_block' }
       - { x: 23, z: 0, block: 'minecraft:moss_block' }
       - { x: 23, z: 1, block: 'minecraft:moss_block' }
       - { x: 27, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 27, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 28, z: -2, block: 'minecraft:quartz_block' }
       - { x: 28, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 28, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 28, z: 0, block: 'minecraft:quartz_block' }
       - { x: 28, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 28, z: 2, block: 'minecraft:quartz_block' }
-      - { x: 29, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 29, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 29, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 30, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 30, z: 1, block: 'minecraft:quartz_block' }
+      - { x: 29, z: 0, block: 'minecraft:quartz_block' }
   - y: 2
     blocks:
       - { x: 3, z: 0, block: 'minecraft:gold_block' }
@@ -82,41 +67,23 @@ layers:
       - { x: 17, z: -1, block: 'minecraft:quartz_block' }
       - { x: 17, z: 0, block: 'minecraft:quartz_block' }
       - { x: 17, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 20, z: -1, block: 'minecraft:moss_block' }
-      - { x: 20, z: 0, block: 'minecraft:moss_block' }
-      - { x: 20, z: 1, block: 'minecraft:moss_block' }
       - { x: 21, z: -1, block: 'minecraft:moss_block' }
       - { x: 21, z: 0, block: 'minecraft:moss_block' }
       - { x: 21, z: 1, block: 'minecraft:moss_block' }
-      - { x: 22, z: -2, block: 'minecraft:moss_block' }
       - { x: 22, z: -1, block: 'minecraft:moss_block' }
       - { x: 22, z: 0, block: 'minecraft:moss_block' }
       - { x: 22, z: 1, block: 'minecraft:moss_block' }
-      - { x: 22, z: 2, block: 'minecraft:moss_block' }
       - { x: 23, z: -1, block: 'minecraft:moss_block' }
       - { x: 23, z: 0, block: 'minecraft:moss_block' }
       - { x: 23, z: 1, block: 'minecraft:moss_block' }
-      - { x: 24, z: -1, block: 'minecraft:moss_block' }
-      - { x: 24, z: 0, block: 'minecraft:moss_block' }
-      - { x: 24, z: 1, block: 'minecraft:moss_block' }
-      - { x: 26, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 26, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 26, z: 1, block: 'minecraft:quartz_block' }
       - { x: 27, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 27, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 27, z: 1, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 27, z: 2, block: 'minecraft:quartz_block' }
-      - { x: 28, z: -2, block: 'minecraft:quartz_block' }
-      - { x: 28, z: -1, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 28, z: 1, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 28, z: 2, block: 'minecraft:quartz_block' }
+      - { x: 27, z: 0, block: 'minecraft:quartz_block' }
+      - { x: 27, z: 1, block: 'minecraft:quartz_block' }
+      - { x: 28, z: -1, block: 'minecraft:quartz_block' }
+      - { x: 28, z: 1, block: 'minecraft:quartz_block' }
       - { x: 29, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 29, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 29, z: 1, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 29, z: 2, block: 'minecraft:quartz_block' }
-      - { x: 30, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 30, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 30, z: 1, block: 'minecraft:quartz_block' }
+      - { x: 29, z: 0, block: 'minecraft:quartz_block' }
+      - { x: 29, z: 1, block: 'minecraft:quartz_block' }
   - y: 3
     blocks:
       - { x: 3, z: -1, block: 'minecraft:gold_block' }
@@ -129,38 +96,17 @@ layers:
       - { x: 21, z: -1, block: 'minecraft:moss_block' }
       - { x: 21, z: 0, block: 'minecraft:moss_block' }
       - { x: 21, z: 1, block: 'minecraft:moss_block' }
-      - { x: 22, z: -2, block: 'minecraft:moss_block' }
       - { x: 22, z: -1, block: 'minecraft:moss_block' }
       - { x: 22, z: 0, block: 'minecraft:moss_block' }
       - { x: 22, z: 1, block: 'minecraft:moss_block' }
-      - { x: 22, z: 2, block: 'minecraft:moss_block' }
       - { x: 23, z: -1, block: 'minecraft:moss_block' }
       - { x: 23, z: 0, block: 'minecraft:moss_block' }
       - { x: 23, z: 1, block: 'minecraft:moss_block' }
-      - { x: 27, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 27, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 27, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 27, z: 2, block: 'minecraft:quartz_block' }
-      - { x: 28, z: -2, block: 'minecraft:quartz_block' }
-      - { x: 28, z: -1, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 28, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 28, z: 1, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 28, z: 2, block: 'minecraft:quartz_block' }
-      - { x: 29, z: -1, block: 'minecraft:quartz_block' }
-      - { x: 29, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 29, z: 2, block: 'minecraft:quartz_block' }
-      - { x: 30, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 30, z: 1, block: 'minecraft:quartz_block' }
-  - y: 4
-    blocks:
-      - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 21, z: 0, block: 'minecraft:moss_block' }
-      - { x: 22, z: 0, block: 'minecraft:moss_block' }
-      - { x: 23, z: 0, block: 'minecraft:moss_block' }
       - { x: 27, z: 0, block: 'minecraft:quartz_block' }
       - { x: 28, z: -1, block: 'minecraft:quartz_block' }
       - { x: 28, z: 0, block: 'minecraft:quartz_block' }
       - { x: 28, z: 1, block: 'minecraft:quartz_block' }
-      - { x: 29, z: -1, block: 'minecraft:quartz_block' }
       - { x: 29, z: 0, block: 'minecraft:quartz_block' }
-      - { x: 29, z: 1, block: 'minecraft:quartz_block' }
+  - y: 4
+    blocks:
+      - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }

@@ -1,0 +1,5 @@
+valid: true
+state: CRASHED
+error:
+  code: 1108
+  context: c0de_paint/cpaint/SAVE_CANVAS

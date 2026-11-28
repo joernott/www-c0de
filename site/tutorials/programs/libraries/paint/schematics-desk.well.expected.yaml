@@ -1,0 +1,10 @@
+valid: true
+state: FINISHED
+results:
+  missing: {}
+screen:
+  - 'well.litematic needs:'
+  - 17 minecraft:cobblestone
+  - 8 minecraft:oak_fence
+  - 9 minecraft:oak_planks
+  - Everything is on this server.

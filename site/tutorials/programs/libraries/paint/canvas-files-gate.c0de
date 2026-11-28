@@ -1,0 +1,85 @@
+PROGRAM gate
+NOOP
+INCLUDE c0de/minecraft
+INCLUDE c0de_paint/cpaint
+NOOP
+FUNCTION draw
+    RESULT result TYPE c0de_paint/cpaint/CANVAS
+BEGIN
+    VARIABLE a STRUCT c0de_paint/cpaint/POINT
+    VARIABLE b STRUCT c0de_paint/cpaint/POINT
+    VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+    VARIABLE lantern STRUCT c0de_paint/cpaint/BLOCK
+    VARIABLE stone TYPE c0de_paint/cpaint/STYLE
+    VARIABLE light TYPE c0de_paint/cpaint/STYLE
+    ASSIGN bricks.id "stone_bricks" ;
+    ASSIGN lantern.id "lantern" ;
+    ASSIGN lantern.properties["hanging"] "true" ;
+    CALL c0de_paint/cpaint/STYLE_SOLID
+        PARAMETER block bricks ;
+        RESULT result stone
+    CALL c0de_paint/cpaint/STYLE_SOLID
+        PARAMETER block lantern ;
+        RESULT result light
+    ASSIGN b.y 3 ;
+    CALL c0de_paint/cpaint/DRAW_LINE
+        PARAMETER canvas result ;
+        PARAMETER from a ;
+        PARAMETER to b ;
+        PARAMETER style stone ;
+    ASSIGN a.x 4 ;
+    ASSIGN b.x 4 ;
+    CALL c0de_paint/cpaint/DRAW_LINE
+        PARAMETER canvas result ;
+        PARAMETER from a ;
+        PARAMETER to b ;
+        PARAMETER style stone ;
+    ASSIGN a.x 0 ;
+    ASSIGN a.y 4 ;
+    ASSIGN b.y 4 ;
+    CALL c0de_paint/cpaint/DRAW_LINE
+        PARAMETER canvas result ;
+        PARAMETER from a ;
+        PARAMETER to b ;
+        PARAMETER style stone ;
+    ASSIGN a.x 2 ;
+    ASSIGN a.y 3 ;
+    CALL c0de_paint/cpaint/DRAW_BLOCK
+        PARAMETER canvas result ;
+        PARAMETER point a ;
+        PARAMETER style light ;
+END FUNCTION
+NOOP
+FUNCTION design
+    PARAMETER name STRING "gate"
+    PARAMETER overwrite BOOLEAN FALSE
+BEGIN
+    VARIABLE gate TYPE c0de_paint/cpaint/CANVAS
+    CALL draw
+        RESULT result gate
+    CALL c0de_paint/cpaint/SAVE_CANVAS
+        PARAMETER canvas gate ;
+        PARAMETER file name ;
+        PARAMETER overwrite overwrite ;
+END FUNCTION
+NOOP
+FUNCTION build
+    PARAMETER name STRING "gate"
+BEGIN
+    VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+    VARIABLE site STRUCT c0de/minecraft/POSITION
+    VARIABLE chest STRUCT c0de/minecraft/POSITION
+    CALL c0de_paint/cpaint/LOAD_CANVAS
+        PARAMETER file name ;
+        RESULT result plan
+    ASSIGN site.x PID.x + 2 ;
+    ASSIGN site.y PID.y ;
+    ASSIGN site.z PID.z ;
+    ASSIGN chest.x PID.x - 2 ;
+    ASSIGN chest.y PID.y ;
+    ASSIGN chest.z PID.z ;
+    CALL c0de_paint/cpaint/RENDER_CANVAS
+        PARAMETER canvas plan ;
+        PARAMETER position site ;
+        PARAMETER input chest ;
+END FUNCTION

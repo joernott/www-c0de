@@ -79,10 +79,10 @@ Der Programm-Runner baut die Straße mit Häusern von 3 × 3 × 3 Blöcken und v
 Schieb den Teil mit CANVAS_MIRROR nach oben, direkt vor das gedrehte Haus, und spiegle die Straße statt des Hauses: `ASSIGN copy street ;`. Jetzt bekommen auch das Ziegelhaus, die Baustelle, die Fassade und die Halle ihre Spiegelbilder. Das gedrehte Haus kommt danach, also wird es nicht auf sich selbst gespiegelt, und `paths` findet die neuen Türen ohne Änderung, weil es ihr `facing` liest.
 :::
 
-2. Gib dem Eichenhaus ein Ziegeldach: Warum funktioniert CANVAS_REPLACE von `"oak_stairs"` mit einem Stil aus `"brick_stairs"` nicht?
+2. Gib dem Ziegelhaus ein Ziegeldach: Ersetze `"oak_stairs"` durch einen Stil aus `"brick_stairs"`. Zeigen die Stufen des Dachs noch in die richtige Richtung?
 
 ::: details Lösung
-CANVAS_REPLACE findet die Treppen, egal welche Zustände sie haben, zeichnet den neuen Block aber mit den Zuständen des Stils. Ein STYLE_SOLID aus `brick_stairs` ohne `facing` lässt alle Treppen in dieselbe Richtung zeigen. Gib `house` stattdessen einen Parameter `stairs STRING "oak_stairs"` und nimm ihn für `block.id` der Treppen; dann ruf `house` ein zweites Mal mit `"brick_stairs"` auf.
+Ja. Ein zweites CANVAS_REPLACE nach den Brettern, mit einem STYLE_SOLID aus `brick_stairs` ohne Zustände, genügt: CANVAS_REPLACE findet die Treppen, egal welche Zustände sie haben, und der neue Block behält die Zustände des alten, die er auch hat – `facing`, `half` und `shape` –, also liegt jede Ziegeltreppe wie die Eichentreppe vor ihr. Nur ein Zustand, den der Stil selbst setzt, gewinnt: Ein Stil aus `brick_stairs` mit `facing` `"north"` würde alle Stufen nach Norden drehen.
 :::
 
 3. Füg ein hohes Turmhaus hinzu: Skaliere eine Kopie nur nach oben, mit `x` 100, `y` 200 und `z` 100. Was muss mit der Tür passieren?

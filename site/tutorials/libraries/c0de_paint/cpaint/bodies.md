@@ -73,7 +73,7 @@ Move the trigger block to the west end of a free row, set it to `sculptures` and
 - **The cube** is a [DRAW_BOX](/c0de_paint/cpaint/draw_box) from corner to corner, 2r − 1 blocks wide, with quartz edges and glass sides.
 - **[DRAW_DODECAHEDRON](/c0de_paint/cpaint/platonic-solids)** with only a fill style: the faces and the edges take it too, so it is full of moss.
 - **[DRAW_ICOSAHEDRON](/c0de_paint/cpaint/platonic-solids)** with a line and a side style: 30 quartz edges and 20 glass faces.
-- **Small solids are rough.** A voxel is a big step for a small body: below `r` 4, single voxels of the edges stick out of the faces. `r` 8 gives fine sculptures, in a row of 100 blocks. But a canvas ends at 127 on every axis (the setting `canvasMax`): with `r` 10, the icosahedron would reach 128, and DRAW_ICOSAHEDRON raises [CANVAS_LIMIT](/c0de_paint/cpaint/errors) – nothing is built.
+- **Small solids are rough.** A voxel is a big step for a small body: below `r` 4, a face is only a few voxels, and the solids are hard to tell apart. `r` 8 gives fine sculptures, in a row of 100 blocks. But a canvas ends at 255 on every axis (the setting `canvasMax`): with `r` 20, the icosahedron would reach 256, and DRAW_ICOSAHEDRON raises [CANVAS_LIMIT](/c0de_paint/cpaint/errors) – nothing is built.
 
 Each solid has a fixed orientation. To turn one, you draw it into a canvas of its own and rotate it with CANVAS_ROTATE – more on that in [Shaping canvases](/tutorials/libraries/c0de_paint/cpaint/shaping-canvases).
 

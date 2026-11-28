@@ -193,6 +193,12 @@ programs:
   - file: tutorials/programs/libraries/paint/styles-sunset.c0de
     sheet: 126
     built: 2026-11-23
+  - file: tutorials/programs/libraries/paint/canvas-files-gate.c0de
+    sheet: 128
+  - file: tutorials/programs/libraries/paint/schematics-desk.c0de
+    sheet: 130
+  - file: tutorials/programs/libraries/paint/schematics-export.c0de
+    sheet: 132
 shots:
   - before-you-start-new-world
   - before-you-start-creative-tab
@@ -281,3 +287,6 @@ shots:
   - shaping-canvases-street
   - copying-buildings-copy
   - styles-sunset
+  - keeping-canvases-gate
+  - schematics-mill
+  - schematics-tower

@@ -1,0 +1,5 @@
+valid: true
+state: FINISHED
+screen:
+  - 'tower.nbt needs:'
+  - 58 minecraft:stone_bricks

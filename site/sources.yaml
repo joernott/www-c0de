@@ -18,7 +18,7 @@ sources:
   c0de:
     name: c0de
     repository: joernott/minecraft-c0de
-    tag: v0.7.1
+    tag: v0.7.2
     docs: docs
     modrinth: T9RufCc0
     curseforge: c0de
@@ -38,13 +38,13 @@ sources:
   c0de_paint:
     name: c0de paint
     repository: joernott/minecraft-c0de-paint
-    tag: v0.1.0
+    tag: v0.2.0
     docs: docs
     modrinth: zuHwh3ir
     curseforge: c0de-paint
     description:
-      en: Adds the library c0de_paint/cpaint, so programs draw lines, flat shapes and bodies into canvases, rotate, mirror and combine them, and build them in the world with the blocks from a chest.
-      de: Fügt die Bibliothek c0de_paint/cpaint hinzu, mit der Programme Linien, Flächen und Körper in Leinwände zeichnen, sie drehen, spiegeln und kombinieren und mit den Blöcken aus einer Truhe in der Welt bauen.
+      en: Adds the libraries c0de_paint/cpaint and c0de_paint/schematics, so programs draw lines, flat shapes and bodies into canvases, rotate, mirror and combine them, build them in the world with the blocks from a chest, and read and write the schematics of Litematica, Create and Axiom.
+      de: Fügt die Bibliotheken c0de_paint/cpaint und c0de_paint/schematics hinzu, mit denen Programme Linien, Flächen und Körper in Leinwände zeichnen, sie drehen, spiegeln und kombinieren, mit den Blöcken aus einer Truhe in der Welt bauen und die Schematics von Litematica, Create und Axiom lesen und schreiben.
 
 tabs:
   - id: c0de
@@ -161,5 +161,21 @@ tabs:
       - { functions: true, section: Drawing }
       - { functions: true, section: Canvas operations }
       - { functions: true, section: Rendering }
+      - { functions: true, section: Canvas files }
       - { file: reference/paint.md, section: Errors }
       - { file: reference/paint.md, section: Examples }
+
+  # The getting started, the errors and the examples of c0de paint are shared by both libraries;
+  # they stay in the tab of c0de_paint/cpaint, and the overview of c0de_paint/schematics links to them.
+  - id: c0de_paint/schematics
+    label: c0de_paint/schematics
+    color: lib9
+    link: /c0de_paint/schematics/
+    source: c0de_paint
+    library: { file: reference/paint.md, section: Schematics }
+    overview:
+      text:
+        en: 'How c0de paint is set up, its errors and its examples are in the tab c0de_paint/cpaint: [Getting started](/c0de_paint/cpaint/getting-started), [Errors](/c0de_paint/cpaint/errors), [Examples](/c0de_paint/cpaint/examples).'
+        de: 'Wie c0de paint eingerichtet wird, seine Fehler und Beispiele stehen im Reiter c0de_paint/cpaint: [Erste Schritte](/de/c0de_paint/cpaint/getting-started), [Fehler](/de/c0de_paint/cpaint/errors), [Beispiele](/de/c0de_paint/cpaint/examples).'
+    chapters:
+      - functions: true

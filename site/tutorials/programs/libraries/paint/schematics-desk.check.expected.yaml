@@ -1,0 +1,18 @@
+valid: true
+state: FINISHED
+results:
+  missing:
+    create:andesite_casing: 8
+    create:cogwheel: 1
+    create:shaft: 2
+screen:
+  - 'mill.nbt needs:'
+  - 8 create:andesite_casing
+  - 1 create:cogwheel
+  - 2 create:shaft
+  - 16 minecraft:oak_planks
+  - 9 minecraft:stone_bricks
+  - 'Not on this server:'
+  - 8 create:andesite_casing
+  - 1 create:cogwheel
+  - 2 create:shaft

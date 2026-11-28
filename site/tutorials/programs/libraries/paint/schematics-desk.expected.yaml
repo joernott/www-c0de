@@ -1,0 +1,7 @@
+valid: true
+state: FINISHED
+screen:
+  - 'Schematics:'
+  - bench.canvas
+  - mill.nbt
+  - well.litematic

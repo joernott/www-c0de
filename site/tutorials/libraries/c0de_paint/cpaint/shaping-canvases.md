@@ -79,10 +79,10 @@ The program runner builds the street with houses of 3 × 3 × 3 blocks and compa
 Move the part with CANVAS_MIRROR up, right before the turned house, and mirror the street instead of the house: `ASSIGN copy street ;`. Now the brick house, the building site, the façade and the hall get their mirror images too. The turned house comes afterwards, so it isn't mirrored onto itself, and `paths` finds the new doors without a change, because it reads their `facing`.
 :::
 
-2. Give the oak house a brick roof: why doesn't CANVAS_REPLACE of `"oak_stairs"` with a style of `"brick_stairs"` work?
+2. Give the brick house a brick roof: replace `"oak_stairs"` with a style of `"brick_stairs"`. Do the steps of the roof still face the right way?
 
 ::: details Solution
-CANVAS_REPLACE finds the stairs whatever their states are, but it draws the new block with the states of the style. A STYLE_SOLID of `brick_stairs` without `facing` makes all stairs face the same way. Instead, give `house` a parameter `stairs STRING "oak_stairs"` and use it for `block.id` of the stairs; then call `house` a second time with `"brick_stairs"`.
+Yes. A second CANVAS_REPLACE after the planks, with a STYLE_SOLID of `brick_stairs` without states, is enough: CANVAS_REPLACE finds the stairs whatever their states are, and the new block keeps the states of the old one that it has as well – `facing`, `half` and `shape` – so every brick stair lies like the oak stair before it. Only a state that the style sets itself wins: a style of `brick_stairs` with `facing` `"north"` would turn all steps north.
 :::
 
 3. Add a tall tower house: scale a copy only upwards, with `x` 100, `y` 200 and `z` 100. What has to happen to the door?

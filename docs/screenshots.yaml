@@ -1,6 +1,6 @@
 # The screenshots of the tutorials with their programs (task 12.3), written by
 # site/scripts/screenshot-world.ts; docs/screenshots.md is the to-do list.
-c0de: v0.7.1
+c0de: v0.7.2
 screenshots:
   - id: before-you-start-new-world
     file: site/public/tutorials/screenshots/before-you-start-new-world.webp
@@ -5845,6 +5845,276 @@ screenshots:
           CALL c0de_paint/cpaint/RENDER_CANVAS
               PARAMETER canvas c ;
               PARAMETER position site ;
+      END FUNCTION
+  - id: keeping-canvases-gate
+    file: site/public/tutorials/screenshots/keeping-canvases-gate.webp
+    page: site/tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md
+    title: Keeping canvases
+    description: the gate of stone bricks, 5 blocks wide and 5 high, with a lantern hanging from the middle of its lintel, the trigger block 2 blocks west of it and the chest next to the trigger block
+    program: gate
+    program_file: site/tutorials/programs/libraries/paint/canvas-files-gate.c0de
+    function: design
+    sheet: 128
+    x: 4096
+    code: |
+      PROGRAM gate
+      NOOP
+      INCLUDE c0de/minecraft
+      INCLUDE c0de_paint/cpaint
+      NOOP
+      FUNCTION draw
+          RESULT result TYPE c0de_paint/cpaint/CANVAS
+      BEGIN
+          VARIABLE a STRUCT c0de_paint/cpaint/POINT
+          VARIABLE b STRUCT c0de_paint/cpaint/POINT
+          VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+          VARIABLE lantern STRUCT c0de_paint/cpaint/BLOCK
+          VARIABLE stone TYPE c0de_paint/cpaint/STYLE
+          VARIABLE light TYPE c0de_paint/cpaint/STYLE
+          ASSIGN bricks.id "stone_bricks" ;
+          ASSIGN lantern.id "lantern" ;
+          ASSIGN lantern.properties["hanging"] "true" ;
+          CALL c0de_paint/cpaint/STYLE_SOLID
+              PARAMETER block bricks ;
+              RESULT result stone
+          CALL c0de_paint/cpaint/STYLE_SOLID
+              PARAMETER block lantern ;
+              RESULT result light
+          ASSIGN b.y 3 ;
+          CALL c0de_paint/cpaint/DRAW_LINE
+              PARAMETER canvas result ;
+              PARAMETER from a ;
+              PARAMETER to b ;
+              PARAMETER style stone ;
+          ASSIGN a.x 4 ;
+          ASSIGN b.x 4 ;
+          CALL c0de_paint/cpaint/DRAW_LINE
+              PARAMETER canvas result ;
+              PARAMETER from a ;
+              PARAMETER to b ;
+              PARAMETER style stone ;
+          ASSIGN a.x 0 ;
+          ASSIGN a.y 4 ;
+          ASSIGN b.y 4 ;
+          CALL c0de_paint/cpaint/DRAW_LINE
+              PARAMETER canvas result ;
+              PARAMETER from a ;
+              PARAMETER to b ;
+              PARAMETER style stone ;
+          ASSIGN a.x 2 ;
+          ASSIGN a.y 3 ;
+          CALL c0de_paint/cpaint/DRAW_BLOCK
+              PARAMETER canvas result ;
+              PARAMETER point a ;
+              PARAMETER style light ;
+      END FUNCTION
+      NOOP
+      FUNCTION design
+          PARAMETER name STRING "gate"
+          PARAMETER overwrite BOOLEAN FALSE
+      BEGIN
+          VARIABLE gate TYPE c0de_paint/cpaint/CANVAS
+          CALL draw
+              RESULT result gate
+          CALL c0de_paint/cpaint/SAVE_CANVAS
+              PARAMETER canvas gate ;
+              PARAMETER file name ;
+              PARAMETER overwrite overwrite ;
+      END FUNCTION
+      NOOP
+      FUNCTION build
+          PARAMETER name STRING "gate"
+      BEGIN
+          VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+          VARIABLE site STRUCT c0de/minecraft/POSITION
+          VARIABLE chest STRUCT c0de/minecraft/POSITION
+          CALL c0de_paint/cpaint/LOAD_CANVAS
+              PARAMETER file name ;
+              RESULT result plan
+          ASSIGN site.x PID.x + 2 ;
+          ASSIGN site.y PID.y ;
+          ASSIGN site.z PID.z ;
+          ASSIGN chest.x PID.x - 2 ;
+          ASSIGN chest.y PID.y ;
+          ASSIGN chest.z PID.z ;
+          CALL c0de_paint/cpaint/RENDER_CANVAS
+              PARAMETER canvas plan ;
+              PARAMETER position site ;
+              PARAMETER input chest ;
+      END FUNCTION
+  - id: schematics-mill
+    file: site/public/tutorials/screenshots/schematics-mill.webp
+    page: site/tutorials/libraries/c0de_paint/schematics/builders-desk.md
+    title: The builder's desk
+    description: "the little mill of the schematic, 3 × 3 blocks and 4 high: stone bricks at the bottom, oak planks around an oak log, a ring of stripped spruce logs on top with a gap in its middle, the trigger block, the chest and the laptop with the list next to it"
+    program: desk
+    program_file: site/tutorials/programs/libraries/paint/schematics-desk.c0de
+    function: list
+    sheet: 130
+    x: 4160
+    code: |
+      PROGRAM desk
+      NOOP
+      INCLUDE c0de/minecraft
+      INCLUDE c0de_paint/cpaint
+      INCLUDE c0de_paint/schematics
+      NOOP
+      FUNCTION list
+      BEGIN
+          VARIABLE names ARRAY STRING
+          CALL c0de_paint/schematics/SCHEMATIC_LIST
+              RESULT result names
+          CALL CLS
+          CALL PRINT
+              PARAMETER value "Schematics:" ;
+          EACH name names
+          BEGIN
+              CALL PRINT
+                  PARAMETER value name ;
+          END EACH
+      END FUNCTION
+      NOOP
+      FUNCTION check
+          PARAMETER file STRING "mill.nbt"
+          RESULT missing HASH INTEGER
+      BEGIN
+          VARIABLE items HASH INTEGER
+          VARIABLE count INTEGER
+          CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+              PARAMETER file file ;
+              RESULT result items
+          CALL c0de_paint/schematics/SCHEMATIC_MISSING
+              PARAMETER file file ;
+              RESULT result missing
+          CALL CLS
+          CALL PRINT
+              PARAMETER value file ⊕ " needs:" ;
+          EACH id items
+          BEGIN
+              CALL PRINT
+                  PARAMETER value items[id] ⊕ " " ⊕ id ;
+          END EACH
+          CALL LEN
+              PARAMETER value missing ;
+              RESULT result count
+          IF count = 0 ;
+          BEGIN
+              CALL PRINT
+                  PARAMETER value "Everything is on this server." ;
+          END
+          ELSE
+          BEGIN
+              CALL PRINT
+                  PARAMETER value "Not on this server:" ;
+              EACH id missing
+              BEGIN
+                  CALL PRINT
+                      PARAMETER value missing[id] ⊕ " " ⊕ id ;
+              END EACH
+          END IF
+      END FUNCTION
+      NOOP
+      FUNCTION build
+          PARAMETER file STRING "mill.nbt"
+      BEGIN
+          VARIABLE swap HASH STRING
+          VARIABLE missing HASH INTEGER
+          VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+          VARIABLE items HASH INTEGER
+          VARIABLE site STRUCT c0de/minecraft/POSITION
+          VARIABLE chest STRUCT c0de/minecraft/POSITION
+          ASSIGN swap["create:andesite_casing"] "stripped_spruce_log" ;
+          ASSIGN swap["create:shaft"] "oak_log" ;
+          CALL c0de_paint/schematics/SCHEMATIC_MISSING
+              PARAMETER file file ;
+              PARAMETER replace swap ;
+              RESULT result missing
+          EACH id missing
+          BEGIN
+              ASSIGN swap[id] "" ;
+          END EACH
+          CALL c0de_paint/schematics/SCHEMATIC_LOAD
+              PARAMETER file file ;
+              PARAMETER replace swap ;
+              RESULT result plan
+          CALL c0de_paint/cpaint/CANVAS_ITEMS
+              PARAMETER canvas plan ;
+              RESULT result items
+          CALL CLS
+          CALL PRINT
+              PARAMETER value "Building " ⊕ file ⊕ " from:" ;
+          EACH id items
+          BEGIN
+              CALL PRINT
+                  PARAMETER value items[id] ⊕ " " ⊕ id ;
+          END EACH
+          ASSIGN site.x PID.x + 2 ;
+          ASSIGN site.y PID.y ;
+          ASSIGN site.z PID.z ;
+          ASSIGN chest.x PID.x - 2 ;
+          ASSIGN chest.y PID.y ;
+          ASSIGN chest.z PID.z ;
+          CALL c0de_paint/cpaint/RENDER_CANVAS
+              PARAMETER canvas plan ;
+              PARAMETER position site ;
+              PARAMETER input chest ;
+      END FUNCTION
+  - id: schematics-tower
+    file: site/public/tutorials/screenshots/schematics-tower.webp
+    page: site/tutorials/libraries/c0de_paint/schematics/exporting.md
+    title: Your own schematics
+    description: the round tower of stone bricks, 5 blocks across and 6 high, built from its schematic with the builder's desk, the laptop next to the trigger block showing "tower.litematic needs:" and "58 minecraft:stone_bricks"
+    program: export
+    program_file: site/tutorials/programs/libraries/paint/schematics-export.c0de
+    function: export
+    sheet: 132
+    x: 4224
+    code: |
+      PROGRAM export
+      NOOP
+      INCLUDE c0de_paint/cpaint
+      INCLUDE c0de_paint/schematics
+      NOOP
+      FUNCTION export
+          PARAMETER format STRING "litematic"
+      BEGIN
+          VARIABLE tower TYPE c0de_paint/cpaint/CANVAS
+          VARIABLE center STRUCT c0de_paint/cpaint/POINT
+          VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+          VARIABLE walls TYPE c0de_paint/cpaint/STYLE
+          VARIABLE inside TYPE c0de_paint/cpaint/STYLE
+          VARIABLE file STRING
+          VARIABLE items HASH INTEGER
+          ASSIGN bricks.id "stone_bricks" ;
+          CALL c0de_paint/cpaint/STYLE_SOLID
+              PARAMETER block bricks ;
+              RESULT result walls
+          CALL c0de_paint/cpaint/STYLE_EMPTY
+              RESULT result inside
+          CALL c0de_paint/cpaint/DRAW_CYLINDER
+              PARAMETER canvas tower ;
+              PARAMETER center center ;
+              PARAMETER r 2 ;
+              PARAMETER h 6 ;
+              PARAMETER direction "+y" ;
+              PARAMETER side_style walls ;
+              PARAMETER fill_style inside ;
+          ASSIGN file "tower." ⊕ format ;
+          CALL c0de_paint/schematics/EXPORT_SCHEMATIC
+              PARAMETER canvas tower ;
+              PARAMETER file file ;
+              PARAMETER overwrite TRUE ;
+          CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+              PARAMETER file file ;
+              RESULT result items
+          CALL CLS
+          CALL PRINT
+              PARAMETER value file ⊕ " needs:" ;
+          EACH id items
+          BEGIN
+              CALL PRINT
+                  PARAMETER value items[id] ⊕ " " ⊕ id ;
+          END EACH
       END FUNCTION
 programs:
   - file: site/tutorials/programs/learning/first-program-sign.c0de
@@ -20902,3 +21172,898 @@ programs:
                 - keyword: PARAMETER
                   name: position
                   expression: site
+  - file: site/tutorials/programs/libraries/paint/canvas-files-gate.c0de
+    name: gate
+    function: design
+    sheet: 128
+    x: 4096
+    built: null
+    code: |
+      PROGRAM gate
+      NOOP
+      INCLUDE c0de/minecraft
+      INCLUDE c0de_paint/cpaint
+      NOOP
+      FUNCTION draw
+          RESULT result TYPE c0de_paint/cpaint/CANVAS
+      BEGIN
+          VARIABLE a STRUCT c0de_paint/cpaint/POINT
+          VARIABLE b STRUCT c0de_paint/cpaint/POINT
+          VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+          VARIABLE lantern STRUCT c0de_paint/cpaint/BLOCK
+          VARIABLE stone TYPE c0de_paint/cpaint/STYLE
+          VARIABLE light TYPE c0de_paint/cpaint/STYLE
+          ASSIGN bricks.id "stone_bricks" ;
+          ASSIGN lantern.id "lantern" ;
+          ASSIGN lantern.properties["hanging"] "true" ;
+          CALL c0de_paint/cpaint/STYLE_SOLID
+              PARAMETER block bricks ;
+              RESULT result stone
+          CALL c0de_paint/cpaint/STYLE_SOLID
+              PARAMETER block lantern ;
+              RESULT result light
+          ASSIGN b.y 3 ;
+          CALL c0de_paint/cpaint/DRAW_LINE
+              PARAMETER canvas result ;
+              PARAMETER from a ;
+              PARAMETER to b ;
+              PARAMETER style stone ;
+          ASSIGN a.x 4 ;
+          ASSIGN b.x 4 ;
+          CALL c0de_paint/cpaint/DRAW_LINE
+              PARAMETER canvas result ;
+              PARAMETER from a ;
+              PARAMETER to b ;
+              PARAMETER style stone ;
+          ASSIGN a.x 0 ;
+          ASSIGN a.y 4 ;
+          ASSIGN b.y 4 ;
+          CALL c0de_paint/cpaint/DRAW_LINE
+              PARAMETER canvas result ;
+              PARAMETER from a ;
+              PARAMETER to b ;
+              PARAMETER style stone ;
+          ASSIGN a.x 2 ;
+          ASSIGN a.y 3 ;
+          CALL c0de_paint/cpaint/DRAW_BLOCK
+              PARAMETER canvas result ;
+              PARAMETER point a ;
+              PARAMETER style light ;
+      END FUNCTION
+      NOOP
+      FUNCTION design
+          PARAMETER name STRING "gate"
+          PARAMETER overwrite BOOLEAN FALSE
+      BEGIN
+          VARIABLE gate TYPE c0de_paint/cpaint/CANVAS
+          CALL draw
+              RESULT result gate
+          CALL c0de_paint/cpaint/SAVE_CANVAS
+              PARAMETER canvas gate ;
+              PARAMETER file name ;
+              PARAMETER overwrite overwrite ;
+      END FUNCTION
+      NOOP
+      FUNCTION build
+          PARAMETER name STRING "gate"
+      BEGIN
+          VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+          VARIABLE site STRUCT c0de/minecraft/POSITION
+          VARIABLE chest STRUCT c0de/minecraft/POSITION
+          CALL c0de_paint/cpaint/LOAD_CANVAS
+              PARAMETER file name ;
+              RESULT result plan
+          ASSIGN site.x PID.x + 2 ;
+          ASSIGN site.y PID.y ;
+          ASSIGN site.z PID.z ;
+          ASSIGN chest.x PID.x - 2 ;
+          ASSIGN chest.y PID.y ;
+          ASSIGN chest.z PID.z ;
+          CALL c0de_paint/cpaint/RENDER_CANVAS
+              PARAMETER canvas plan ;
+              PARAMETER position site ;
+              PARAMETER input chest ;
+      END FUNCTION
+    disk: |
+      PROGRAM: gate
+      INCLUDE:
+        - c0de/minecraft
+        - c0de_paint/cpaint
+      code:
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: draw
+          results:
+            - keyword: RESULT
+              name: result
+              type: TYPE
+              typename: c0de_paint/cpaint/CANVAS
+          code:
+            - keyword: VARIABLE
+              name: a
+              type: STRUCT
+              struct: c0de_paint/cpaint/POINT
+            - keyword: VARIABLE
+              name: b
+              type: STRUCT
+              struct: c0de_paint/cpaint/POINT
+            - keyword: VARIABLE
+              name: bricks
+              type: STRUCT
+              struct: c0de_paint/cpaint/BLOCK
+            - keyword: VARIABLE
+              name: lantern
+              type: STRUCT
+              struct: c0de_paint/cpaint/BLOCK
+            - keyword: VARIABLE
+              name: stone
+              type: TYPE
+              typename: c0de_paint/cpaint/STYLE
+            - keyword: VARIABLE
+              name: light
+              type: TYPE
+              typename: c0de_paint/cpaint/STYLE
+            - keyword: ASSIGN
+              name: bricks.id
+              expression: '"stone_bricks"'
+            - keyword: ASSIGN
+              name: lantern.id
+              expression: '"lantern"'
+            - keyword: ASSIGN
+              name: lantern.properties["hanging"]
+              expression: '"true"'
+            - keyword: CALL
+              name: c0de_paint/cpaint/STYLE_SOLID
+              parameters:
+                - keyword: PARAMETER
+                  name: block
+                  expression: bricks
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: stone
+            - keyword: CALL
+              name: c0de_paint/cpaint/STYLE_SOLID
+              parameters:
+                - keyword: PARAMETER
+                  name: block
+                  expression: lantern
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: light
+            - keyword: ASSIGN
+              name: b.y
+              expression: '3'
+            - keyword: CALL
+              name: c0de_paint/cpaint/DRAW_LINE
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: result
+                - keyword: PARAMETER
+                  name: from
+                  expression: a
+                - keyword: PARAMETER
+                  name: to
+                  expression: b
+                - keyword: PARAMETER
+                  name: style
+                  expression: stone
+            - keyword: ASSIGN
+              name: a.x
+              expression: '4'
+            - keyword: ASSIGN
+              name: b.x
+              expression: '4'
+            - keyword: CALL
+              name: c0de_paint/cpaint/DRAW_LINE
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: result
+                - keyword: PARAMETER
+                  name: from
+                  expression: a
+                - keyword: PARAMETER
+                  name: to
+                  expression: b
+                - keyword: PARAMETER
+                  name: style
+                  expression: stone
+            - keyword: ASSIGN
+              name: a.x
+              expression: '0'
+            - keyword: ASSIGN
+              name: a.y
+              expression: '4'
+            - keyword: ASSIGN
+              name: b.y
+              expression: '4'
+            - keyword: CALL
+              name: c0de_paint/cpaint/DRAW_LINE
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: result
+                - keyword: PARAMETER
+                  name: from
+                  expression: a
+                - keyword: PARAMETER
+                  name: to
+                  expression: b
+                - keyword: PARAMETER
+                  name: style
+                  expression: stone
+            - keyword: ASSIGN
+              name: a.x
+              expression: '2'
+            - keyword: ASSIGN
+              name: a.y
+              expression: '3'
+            - keyword: CALL
+              name: c0de_paint/cpaint/DRAW_BLOCK
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: result
+                - keyword: PARAMETER
+                  name: point
+                  expression: a
+                - keyword: PARAMETER
+                  name: style
+                  expression: light
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: design
+          parameters:
+            - keyword: PARAMETER
+              name: name
+              type: STRING
+              value: gate
+            - keyword: PARAMETER
+              name: overwrite
+              type: BOOLEAN
+              value: false
+          code:
+            - keyword: VARIABLE
+              name: gate
+              type: TYPE
+              typename: c0de_paint/cpaint/CANVAS
+            - keyword: CALL
+              name: draw
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: gate
+            - keyword: CALL
+              name: c0de_paint/cpaint/SAVE_CANVAS
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: gate
+                - keyword: PARAMETER
+                  name: file
+                  expression: name
+                - keyword: PARAMETER
+                  name: overwrite
+                  expression: overwrite
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: build
+          parameters:
+            - keyword: PARAMETER
+              name: name
+              type: STRING
+              value: gate
+          code:
+            - keyword: VARIABLE
+              name: plan
+              type: TYPE
+              typename: c0de_paint/cpaint/CANVAS
+            - keyword: VARIABLE
+              name: site
+              type: STRUCT
+              struct: c0de/minecraft/POSITION
+            - keyword: VARIABLE
+              name: chest
+              type: STRUCT
+              struct: c0de/minecraft/POSITION
+            - keyword: CALL
+              name: c0de_paint/cpaint/LOAD_CANVAS
+              parameters:
+                - keyword: PARAMETER
+                  name: file
+                  expression: name
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: plan
+            - keyword: ASSIGN
+              name: site.x
+              expression: PID.x + 2
+            - keyword: ASSIGN
+              name: site.y
+              expression: PID.y
+            - keyword: ASSIGN
+              name: site.z
+              expression: PID.z
+            - keyword: ASSIGN
+              name: chest.x
+              expression: PID.x - 2
+            - keyword: ASSIGN
+              name: chest.y
+              expression: PID.y
+            - keyword: ASSIGN
+              name: chest.z
+              expression: PID.z
+            - keyword: CALL
+              name: c0de_paint/cpaint/RENDER_CANVAS
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: plan
+                - keyword: PARAMETER
+                  name: position
+                  expression: site
+                - keyword: PARAMETER
+                  name: input
+                  expression: chest
+  - file: site/tutorials/programs/libraries/paint/schematics-desk.c0de
+    name: desk
+    function: list
+    sheet: 130
+    x: 4160
+    built: null
+    code: |
+      PROGRAM desk
+      NOOP
+      INCLUDE c0de/minecraft
+      INCLUDE c0de_paint/cpaint
+      INCLUDE c0de_paint/schematics
+      NOOP
+      FUNCTION list
+      BEGIN
+          VARIABLE names ARRAY STRING
+          CALL c0de_paint/schematics/SCHEMATIC_LIST
+              RESULT result names
+          CALL CLS
+          CALL PRINT
+              PARAMETER value "Schematics:" ;
+          EACH name names
+          BEGIN
+              CALL PRINT
+                  PARAMETER value name ;
+          END EACH
+      END FUNCTION
+      NOOP
+      FUNCTION check
+          PARAMETER file STRING "mill.nbt"
+          RESULT missing HASH INTEGER
+      BEGIN
+          VARIABLE items HASH INTEGER
+          VARIABLE count INTEGER
+          CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+              PARAMETER file file ;
+              RESULT result items
+          CALL c0de_paint/schematics/SCHEMATIC_MISSING
+              PARAMETER file file ;
+              RESULT result missing
+          CALL CLS
+          CALL PRINT
+              PARAMETER value file ⊕ " needs:" ;
+          EACH id items
+          BEGIN
+              CALL PRINT
+                  PARAMETER value items[id] ⊕ " " ⊕ id ;
+          END EACH
+          CALL LEN
+              PARAMETER value missing ;
+              RESULT result count
+          IF count = 0 ;
+          BEGIN
+              CALL PRINT
+                  PARAMETER value "Everything is on this server." ;
+          END
+          ELSE
+          BEGIN
+              CALL PRINT
+                  PARAMETER value "Not on this server:" ;
+              EACH id missing
+              BEGIN
+                  CALL PRINT
+                      PARAMETER value missing[id] ⊕ " " ⊕ id ;
+              END EACH
+          END IF
+      END FUNCTION
+      NOOP
+      FUNCTION build
+          PARAMETER file STRING "mill.nbt"
+      BEGIN
+          VARIABLE swap HASH STRING
+          VARIABLE missing HASH INTEGER
+          VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+          VARIABLE items HASH INTEGER
+          VARIABLE site STRUCT c0de/minecraft/POSITION
+          VARIABLE chest STRUCT c0de/minecraft/POSITION
+          ASSIGN swap["create:andesite_casing"] "stripped_spruce_log" ;
+          ASSIGN swap["create:shaft"] "oak_log" ;
+          CALL c0de_paint/schematics/SCHEMATIC_MISSING
+              PARAMETER file file ;
+              PARAMETER replace swap ;
+              RESULT result missing
+          EACH id missing
+          BEGIN
+              ASSIGN swap[id] "" ;
+          END EACH
+          CALL c0de_paint/schematics/SCHEMATIC_LOAD
+              PARAMETER file file ;
+              PARAMETER replace swap ;
+              RESULT result plan
+          CALL c0de_paint/cpaint/CANVAS_ITEMS
+              PARAMETER canvas plan ;
+              RESULT result items
+          CALL CLS
+          CALL PRINT
+              PARAMETER value "Building " ⊕ file ⊕ " from:" ;
+          EACH id items
+          BEGIN
+              CALL PRINT
+                  PARAMETER value items[id] ⊕ " " ⊕ id ;
+          END EACH
+          ASSIGN site.x PID.x + 2 ;
+          ASSIGN site.y PID.y ;
+          ASSIGN site.z PID.z ;
+          ASSIGN chest.x PID.x - 2 ;
+          ASSIGN chest.y PID.y ;
+          ASSIGN chest.z PID.z ;
+          CALL c0de_paint/cpaint/RENDER_CANVAS
+              PARAMETER canvas plan ;
+              PARAMETER position site ;
+              PARAMETER input chest ;
+      END FUNCTION
+    disk: |
+      PROGRAM: desk
+      INCLUDE:
+        - c0de/minecraft
+        - c0de_paint/cpaint
+        - c0de_paint/schematics
+      code:
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: list
+          code:
+            - keyword: VARIABLE
+              name: names
+              type: ARRAY
+              subtype: STRING
+            - keyword: CALL
+              name: c0de_paint/schematics/SCHEMATIC_LIST
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: names
+            - keyword: CALL
+              name: CLS
+            - keyword: CALL
+              name: PRINT
+              parameters:
+                - keyword: PARAMETER
+                  name: value
+                  expression: '"Schematics:"'
+            - keyword: EACH
+              name: name
+              iterable: names
+              code:
+                - keyword: CALL
+                  name: PRINT
+                  parameters:
+                    - keyword: PARAMETER
+                      name: value
+                      expression: name
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: check
+          parameters:
+            - keyword: PARAMETER
+              name: file
+              type: STRING
+              value: mill.nbt
+          results:
+            - keyword: RESULT
+              name: missing
+              type: HASH
+              subtype: INTEGER
+          code:
+            - keyword: VARIABLE
+              name: items
+              type: HASH
+              subtype: INTEGER
+            - keyword: VARIABLE
+              name: count
+              type: INTEGER
+            - keyword: CALL
+              name: c0de_paint/schematics/SCHEMATIC_MATERIALS
+              parameters:
+                - keyword: PARAMETER
+                  name: file
+                  expression: file
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: items
+            - keyword: CALL
+              name: c0de_paint/schematics/SCHEMATIC_MISSING
+              parameters:
+                - keyword: PARAMETER
+                  name: file
+                  expression: file
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: missing
+            - keyword: CALL
+              name: CLS
+            - keyword: CALL
+              name: PRINT
+              parameters:
+                - keyword: PARAMETER
+                  name: value
+                  expression: file ⊕ " needs:"
+            - keyword: EACH
+              name: id
+              iterable: items
+              code:
+                - keyword: CALL
+                  name: PRINT
+                  parameters:
+                    - keyword: PARAMETER
+                      name: value
+                      expression: items[id] ⊕ " " ⊕ id
+            - keyword: CALL
+              name: LEN
+              parameters:
+                - keyword: PARAMETER
+                  name: value
+                  expression: missing
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: count
+            - keyword: IF
+              expression: count = 0
+              code:
+                - keyword: CALL
+                  name: PRINT
+                  parameters:
+                    - keyword: PARAMETER
+                      name: value
+                      expression: '"Everything is on this server."'
+              else:
+                - keyword: CALL
+                  name: PRINT
+                  parameters:
+                    - keyword: PARAMETER
+                      name: value
+                      expression: '"Not on this server:"'
+                - keyword: EACH
+                  name: id
+                  iterable: missing
+                  code:
+                    - keyword: CALL
+                      name: PRINT
+                      parameters:
+                        - keyword: PARAMETER
+                          name: value
+                          expression: missing[id] ⊕ " " ⊕ id
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: build
+          parameters:
+            - keyword: PARAMETER
+              name: file
+              type: STRING
+              value: mill.nbt
+          code:
+            - keyword: VARIABLE
+              name: swap
+              type: HASH
+              subtype: STRING
+            - keyword: VARIABLE
+              name: missing
+              type: HASH
+              subtype: INTEGER
+            - keyword: VARIABLE
+              name: plan
+              type: TYPE
+              typename: c0de_paint/cpaint/CANVAS
+            - keyword: VARIABLE
+              name: items
+              type: HASH
+              subtype: INTEGER
+            - keyword: VARIABLE
+              name: site
+              type: STRUCT
+              struct: c0de/minecraft/POSITION
+            - keyword: VARIABLE
+              name: chest
+              type: STRUCT
+              struct: c0de/minecraft/POSITION
+            - keyword: ASSIGN
+              name: swap["create:andesite_casing"]
+              expression: '"stripped_spruce_log"'
+            - keyword: ASSIGN
+              name: swap["create:shaft"]
+              expression: '"oak_log"'
+            - keyword: CALL
+              name: c0de_paint/schematics/SCHEMATIC_MISSING
+              parameters:
+                - keyword: PARAMETER
+                  name: file
+                  expression: file
+                - keyword: PARAMETER
+                  name: replace
+                  expression: swap
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: missing
+            - keyword: EACH
+              name: id
+              iterable: missing
+              code:
+                - keyword: ASSIGN
+                  name: swap[id]
+                  expression: '""'
+            - keyword: CALL
+              name: c0de_paint/schematics/SCHEMATIC_LOAD
+              parameters:
+                - keyword: PARAMETER
+                  name: file
+                  expression: file
+                - keyword: PARAMETER
+                  name: replace
+                  expression: swap
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: plan
+            - keyword: CALL
+              name: c0de_paint/cpaint/CANVAS_ITEMS
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: plan
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: items
+            - keyword: CALL
+              name: CLS
+            - keyword: CALL
+              name: PRINT
+              parameters:
+                - keyword: PARAMETER
+                  name: value
+                  expression: '"Building " ⊕ file ⊕ " from:"'
+            - keyword: EACH
+              name: id
+              iterable: items
+              code:
+                - keyword: CALL
+                  name: PRINT
+                  parameters:
+                    - keyword: PARAMETER
+                      name: value
+                      expression: items[id] ⊕ " " ⊕ id
+            - keyword: ASSIGN
+              name: site.x
+              expression: PID.x + 2
+            - keyword: ASSIGN
+              name: site.y
+              expression: PID.y
+            - keyword: ASSIGN
+              name: site.z
+              expression: PID.z
+            - keyword: ASSIGN
+              name: chest.x
+              expression: PID.x - 2
+            - keyword: ASSIGN
+              name: chest.y
+              expression: PID.y
+            - keyword: ASSIGN
+              name: chest.z
+              expression: PID.z
+            - keyword: CALL
+              name: c0de_paint/cpaint/RENDER_CANVAS
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: plan
+                - keyword: PARAMETER
+                  name: position
+                  expression: site
+                - keyword: PARAMETER
+                  name: input
+                  expression: chest
+  - file: site/tutorials/programs/libraries/paint/schematics-export.c0de
+    name: export
+    function: export
+    sheet: 132
+    x: 4224
+    built: null
+    code: |
+      PROGRAM export
+      NOOP
+      INCLUDE c0de_paint/cpaint
+      INCLUDE c0de_paint/schematics
+      NOOP
+      FUNCTION export
+          PARAMETER format STRING "litematic"
+      BEGIN
+          VARIABLE tower TYPE c0de_paint/cpaint/CANVAS
+          VARIABLE center STRUCT c0de_paint/cpaint/POINT
+          VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+          VARIABLE walls TYPE c0de_paint/cpaint/STYLE
+          VARIABLE inside TYPE c0de_paint/cpaint/STYLE
+          VARIABLE file STRING
+          VARIABLE items HASH INTEGER
+          ASSIGN bricks.id "stone_bricks" ;
+          CALL c0de_paint/cpaint/STYLE_SOLID
+              PARAMETER block bricks ;
+              RESULT result walls
+          CALL c0de_paint/cpaint/STYLE_EMPTY
+              RESULT result inside
+          CALL c0de_paint/cpaint/DRAW_CYLINDER
+              PARAMETER canvas tower ;
+              PARAMETER center center ;
+              PARAMETER r 2 ;
+              PARAMETER h 6 ;
+              PARAMETER direction "+y" ;
+              PARAMETER side_style walls ;
+              PARAMETER fill_style inside ;
+          ASSIGN file "tower." ⊕ format ;
+          CALL c0de_paint/schematics/EXPORT_SCHEMATIC
+              PARAMETER canvas tower ;
+              PARAMETER file file ;
+              PARAMETER overwrite TRUE ;
+          CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+              PARAMETER file file ;
+              RESULT result items
+          CALL CLS
+          CALL PRINT
+              PARAMETER value file ⊕ " needs:" ;
+          EACH id items
+          BEGIN
+              CALL PRINT
+                  PARAMETER value items[id] ⊕ " " ⊕ id ;
+          END EACH
+      END FUNCTION
+    disk: |
+      PROGRAM: export
+      INCLUDE:
+        - c0de_paint/cpaint
+        - c0de_paint/schematics
+      code:
+        - keyword: NOOP
+        - keyword: FUNCTION
+          name: export
+          parameters:
+            - keyword: PARAMETER
+              name: format
+              type: STRING
+              value: litematic
+          code:
+            - keyword: VARIABLE
+              name: tower
+              type: TYPE
+              typename: c0de_paint/cpaint/CANVAS
+            - keyword: VARIABLE
+              name: center
+              type: STRUCT
+              struct: c0de_paint/cpaint/POINT
+            - keyword: VARIABLE
+              name: bricks
+              type: STRUCT
+              struct: c0de_paint/cpaint/BLOCK
+            - keyword: VARIABLE
+              name: walls
+              type: TYPE
+              typename: c0de_paint/cpaint/STYLE
+            - keyword: VARIABLE
+              name: inside
+              type: TYPE
+              typename: c0de_paint/cpaint/STYLE
+            - keyword: VARIABLE
+              name: file
+              type: STRING
+            - keyword: VARIABLE
+              name: items
+              type: HASH
+              subtype: INTEGER
+            - keyword: ASSIGN
+              name: bricks.id
+              expression: '"stone_bricks"'
+            - keyword: CALL
+              name: c0de_paint/cpaint/STYLE_SOLID
+              parameters:
+                - keyword: PARAMETER
+                  name: block
+                  expression: bricks
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: walls
+            - keyword: CALL
+              name: c0de_paint/cpaint/STYLE_EMPTY
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: inside
+            - keyword: CALL
+              name: c0de_paint/cpaint/DRAW_CYLINDER
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: tower
+                - keyword: PARAMETER
+                  name: center
+                  expression: center
+                - keyword: PARAMETER
+                  name: r
+                  expression: '2'
+                - keyword: PARAMETER
+                  name: h
+                  expression: '6'
+                - keyword: PARAMETER
+                  name: direction
+                  expression: '"+y"'
+                - keyword: PARAMETER
+                  name: side_style
+                  expression: walls
+                - keyword: PARAMETER
+                  name: fill_style
+                  expression: inside
+            - keyword: ASSIGN
+              name: file
+              expression: '"tower." ⊕ format'
+            - keyword: CALL
+              name: c0de_paint/schematics/EXPORT_SCHEMATIC
+              parameters:
+                - keyword: PARAMETER
+                  name: canvas
+                  expression: tower
+                - keyword: PARAMETER
+                  name: file
+                  expression: file
+                - keyword: PARAMETER
+                  name: overwrite
+                  expression: TRUE
+            - keyword: CALL
+              name: c0de_paint/schematics/SCHEMATIC_MATERIALS
+              parameters:
+                - keyword: PARAMETER
+                  name: file
+                  expression: file
+              results:
+                - keyword: RESULT
+                  name: result
+                  target: items
+            - keyword: CALL
+              name: CLS
+            - keyword: CALL
+              name: PRINT
+              parameters:
+                - keyword: PARAMETER
+                  name: value
+                  expression: file ⊕ " needs:"
+            - keyword: EACH
+              name: id
+              iterable: items
+              code:
+                - keyword: CALL
+                  name: PRINT
+                  parameters:
+                    - keyword: PARAMETER
+                      name: value
+                      expression: items[id] ⊕ " " ⊕ id

@@ -4,7 +4,7 @@ The screenshots of the tutorials (task 7.1.1), taken as [tutorials.md](tutorials
 
 The world: every program is on its own sheet of the c0de dimension, built by the datapack of `contrib/screenshots/` (see its README). Sheet 0 is empty, and an empty sheet lies between two programs. North of every sheet, at z = -3 from x + 5 on: a trigger block with a stone button, a debug trigger block with a laptop, a timer block with a lever that is on (so it is paused), an I/O block, a disk drive and a gray shulker box with a stack of variable, constant and literal items and a disk; behind them, at z = -6, a display wall of 4 × 3 blocks in a frame of iron blocks. The trigger block and the debug trigger block are set to the program and the function of its test; the timer block is not set to a program.
 
-87 screenshots, 63 programs on the sheets 2 to 126. The sheets of the programs never change; new screenshots are added at the end of this list, and their programs get the next free sheets. All sheets are built.
+90 screenshots, 66 programs on the sheets 2 to 132. The sheets of the programs never change; new screenshots are added at the end of this list, and their programs get the next free sheets. Not built yet: the sheets 128, 130, 132; `function c0de_screenshots:build_new` builds them (contrib/screenshots/README.md).
 
 ## Before you start
 
@@ -5994,5 +5994,284 @@ BEGIN
     CALL c0de_paint/cpaint/RENDER_CANVAS
         PARAMETER canvas c ;
         PARAMETER position site ;
+END FUNCTION
+```
+
+## Keeping canvases
+
+`site/tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md`
+
+### [ ] keeping-canvases-gate
+
+the gate of stone bricks, 5 blocks wide and 5 high, with a lantern hanging from the middle of its lintel, the trigger block 2 blocks west of it and the chest next to the trigger block
+
+- Program **gate**, function `design` (`site/tutorials/programs/libraries/paint/canvas-files-gate.c0de`)
+- Sheet 128, x = 4096 – not built yet: `/function c0de_screenshots:build_new`
+
+```c0de
+PROGRAM gate
+NOOP
+INCLUDE c0de/minecraft
+INCLUDE c0de_paint/cpaint
+NOOP
+FUNCTION draw
+    RESULT result TYPE c0de_paint/cpaint/CANVAS
+BEGIN
+    VARIABLE a STRUCT c0de_paint/cpaint/POINT
+    VARIABLE b STRUCT c0de_paint/cpaint/POINT
+    VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+    VARIABLE lantern STRUCT c0de_paint/cpaint/BLOCK
+    VARIABLE stone TYPE c0de_paint/cpaint/STYLE
+    VARIABLE light TYPE c0de_paint/cpaint/STYLE
+    ASSIGN bricks.id "stone_bricks" ;
+    ASSIGN lantern.id "lantern" ;
+    ASSIGN lantern.properties["hanging"] "true" ;
+    CALL c0de_paint/cpaint/STYLE_SOLID
+        PARAMETER block bricks ;
+        RESULT result stone
+    CALL c0de_paint/cpaint/STYLE_SOLID
+        PARAMETER block lantern ;
+        RESULT result light
+    ASSIGN b.y 3 ;
+    CALL c0de_paint/cpaint/DRAW_LINE
+        PARAMETER canvas result ;
+        PARAMETER from a ;
+        PARAMETER to b ;
+        PARAMETER style stone ;
+    ASSIGN a.x 4 ;
+    ASSIGN b.x 4 ;
+    CALL c0de_paint/cpaint/DRAW_LINE
+        PARAMETER canvas result ;
+        PARAMETER from a ;
+        PARAMETER to b ;
+        PARAMETER style stone ;
+    ASSIGN a.x 0 ;
+    ASSIGN a.y 4 ;
+    ASSIGN b.y 4 ;
+    CALL c0de_paint/cpaint/DRAW_LINE
+        PARAMETER canvas result ;
+        PARAMETER from a ;
+        PARAMETER to b ;
+        PARAMETER style stone ;
+    ASSIGN a.x 2 ;
+    ASSIGN a.y 3 ;
+    CALL c0de_paint/cpaint/DRAW_BLOCK
+        PARAMETER canvas result ;
+        PARAMETER point a ;
+        PARAMETER style light ;
+END FUNCTION
+NOOP
+FUNCTION design
+    PARAMETER name STRING "gate"
+    PARAMETER overwrite BOOLEAN FALSE
+BEGIN
+    VARIABLE gate TYPE c0de_paint/cpaint/CANVAS
+    CALL draw
+        RESULT result gate
+    CALL c0de_paint/cpaint/SAVE_CANVAS
+        PARAMETER canvas gate ;
+        PARAMETER file name ;
+        PARAMETER overwrite overwrite ;
+END FUNCTION
+NOOP
+FUNCTION build
+    PARAMETER name STRING "gate"
+BEGIN
+    VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+    VARIABLE site STRUCT c0de/minecraft/POSITION
+    VARIABLE chest STRUCT c0de/minecraft/POSITION
+    CALL c0de_paint/cpaint/LOAD_CANVAS
+        PARAMETER file name ;
+        RESULT result plan
+    ASSIGN site.x PID.x + 2 ;
+    ASSIGN site.y PID.y ;
+    ASSIGN site.z PID.z ;
+    ASSIGN chest.x PID.x - 2 ;
+    ASSIGN chest.y PID.y ;
+    ASSIGN chest.z PID.z ;
+    CALL c0de_paint/cpaint/RENDER_CANVAS
+        PARAMETER canvas plan ;
+        PARAMETER position site ;
+        PARAMETER input chest ;
+END FUNCTION
+```
+
+## The builder's desk
+
+`site/tutorials/libraries/c0de_paint/schematics/builders-desk.md`
+
+### [ ] schematics-mill
+
+the little mill of the schematic, 3 × 3 blocks and 4 high: stone bricks at the bottom, oak planks around an oak log, a ring of stripped spruce logs on top with a gap in its middle, the trigger block, the chest and the laptop with the list next to it
+
+- Program **desk**, function `list` (`site/tutorials/programs/libraries/paint/schematics-desk.c0de`)
+- Sheet 130, x = 4160 – not built yet: `/function c0de_screenshots:build_new`
+
+```c0de
+PROGRAM desk
+NOOP
+INCLUDE c0de/minecraft
+INCLUDE c0de_paint/cpaint
+INCLUDE c0de_paint/schematics
+NOOP
+FUNCTION list
+BEGIN
+    VARIABLE names ARRAY STRING
+    CALL c0de_paint/schematics/SCHEMATIC_LIST
+        RESULT result names
+    CALL CLS
+    CALL PRINT
+        PARAMETER value "Schematics:" ;
+    EACH name names
+    BEGIN
+        CALL PRINT
+            PARAMETER value name ;
+    END EACH
+END FUNCTION
+NOOP
+FUNCTION check
+    PARAMETER file STRING "mill.nbt"
+    RESULT missing HASH INTEGER
+BEGIN
+    VARIABLE items HASH INTEGER
+    VARIABLE count INTEGER
+    CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+        PARAMETER file file ;
+        RESULT result items
+    CALL c0de_paint/schematics/SCHEMATIC_MISSING
+        PARAMETER file file ;
+        RESULT result missing
+    CALL CLS
+    CALL PRINT
+        PARAMETER value file ⊕ " needs:" ;
+    EACH id items
+    BEGIN
+        CALL PRINT
+            PARAMETER value items[id] ⊕ " " ⊕ id ;
+    END EACH
+    CALL LEN
+        PARAMETER value missing ;
+        RESULT result count
+    IF count = 0 ;
+    BEGIN
+        CALL PRINT
+            PARAMETER value "Everything is on this server." ;
+    END
+    ELSE
+    BEGIN
+        CALL PRINT
+            PARAMETER value "Not on this server:" ;
+        EACH id missing
+        BEGIN
+            CALL PRINT
+                PARAMETER value missing[id] ⊕ " " ⊕ id ;
+        END EACH
+    END IF
+END FUNCTION
+NOOP
+FUNCTION build
+    PARAMETER file STRING "mill.nbt"
+BEGIN
+    VARIABLE swap HASH STRING
+    VARIABLE missing HASH INTEGER
+    VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+    VARIABLE items HASH INTEGER
+    VARIABLE site STRUCT c0de/minecraft/POSITION
+    VARIABLE chest STRUCT c0de/minecraft/POSITION
+    ASSIGN swap["create:andesite_casing"] "stripped_spruce_log" ;
+    ASSIGN swap["create:shaft"] "oak_log" ;
+    CALL c0de_paint/schematics/SCHEMATIC_MISSING
+        PARAMETER file file ;
+        PARAMETER replace swap ;
+        RESULT result missing
+    EACH id missing
+    BEGIN
+        ASSIGN swap[id] "" ;
+    END EACH
+    CALL c0de_paint/schematics/SCHEMATIC_LOAD
+        PARAMETER file file ;
+        PARAMETER replace swap ;
+        RESULT result plan
+    CALL c0de_paint/cpaint/CANVAS_ITEMS
+        PARAMETER canvas plan ;
+        RESULT result items
+    CALL CLS
+    CALL PRINT
+        PARAMETER value "Building " ⊕ file ⊕ " from:" ;
+    EACH id items
+    BEGIN
+        CALL PRINT
+            PARAMETER value items[id] ⊕ " " ⊕ id ;
+    END EACH
+    ASSIGN site.x PID.x + 2 ;
+    ASSIGN site.y PID.y ;
+    ASSIGN site.z PID.z ;
+    ASSIGN chest.x PID.x - 2 ;
+    ASSIGN chest.y PID.y ;
+    ASSIGN chest.z PID.z ;
+    CALL c0de_paint/cpaint/RENDER_CANVAS
+        PARAMETER canvas plan ;
+        PARAMETER position site ;
+        PARAMETER input chest ;
+END FUNCTION
+```
+
+## Your own schematics
+
+`site/tutorials/libraries/c0de_paint/schematics/exporting.md`
+
+### [ ] schematics-tower
+
+the round tower of stone bricks, 5 blocks across and 6 high, built from its schematic with the builder's desk, the laptop next to the trigger block showing "tower.litematic needs:" and "58 minecraft:stone_bricks"
+
+- Program **export**, function `export` (`site/tutorials/programs/libraries/paint/schematics-export.c0de`)
+- Sheet 132, x = 4224 – not built yet: `/function c0de_screenshots:build_new`
+
+```c0de
+PROGRAM export
+NOOP
+INCLUDE c0de_paint/cpaint
+INCLUDE c0de_paint/schematics
+NOOP
+FUNCTION export
+    PARAMETER format STRING "litematic"
+BEGIN
+    VARIABLE tower TYPE c0de_paint/cpaint/CANVAS
+    VARIABLE center STRUCT c0de_paint/cpaint/POINT
+    VARIABLE bricks STRUCT c0de_paint/cpaint/BLOCK
+    VARIABLE walls TYPE c0de_paint/cpaint/STYLE
+    VARIABLE inside TYPE c0de_paint/cpaint/STYLE
+    VARIABLE file STRING
+    VARIABLE items HASH INTEGER
+    ASSIGN bricks.id "stone_bricks" ;
+    CALL c0de_paint/cpaint/STYLE_SOLID
+        PARAMETER block bricks ;
+        RESULT result walls
+    CALL c0de_paint/cpaint/STYLE_EMPTY
+        RESULT result inside
+    CALL c0de_paint/cpaint/DRAW_CYLINDER
+        PARAMETER canvas tower ;
+        PARAMETER center center ;
+        PARAMETER r 2 ;
+        PARAMETER h 6 ;
+        PARAMETER direction "+y" ;
+        PARAMETER side_style walls ;
+        PARAMETER fill_style inside ;
+    ASSIGN file "tower." ⊕ format ;
+    CALL c0de_paint/schematics/EXPORT_SCHEMATIC
+        PARAMETER canvas tower ;
+        PARAMETER file file ;
+        PARAMETER overwrite TRUE ;
+    CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+        PARAMETER file file ;
+        RESULT result items
+    CALL CLS
+    CALL PRINT
+        PARAMETER value file ⊕ " needs:" ;
+    EACH id items
+    BEGIN
+        CALL PRINT
+            PARAMETER value items[id] ⊕ " " ⊕ id ;
+    END EACH
 END FUNCTION
 ```

@@ -2,7 +2,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { args, compareMailboxes, compareRender, parseArgs, plan } from './test-programs.ts'
+import {
+  args,
+  compareFolder,
+  compareMailboxes,
+  compareRender,
+  parseArgs,
+  plan,
+} from './test-programs.ts'
 
 let folder: string
 
@@ -94,6 +101,27 @@ describe('render', () => {
     writeFileSync(join(folder, 'net', 'hut.c0de'), 'PROGRAM hut\nINCLUDE c0de_paint/cpaint\n')
     expect(plan(folder).find((run) => run.program.endsWith('hut.c0de'))!.needs).toEqual([
       'c0de_paint',
+    ])
+  })
+})
+
+describe('the folder of schematics', () => {
+  it('belongs to the run of its file, also to a case', () => {
+    writeFileSync(join(folder, 'hut.c0de'), 'PROGRAM hut\nNOOP\nINCLUDE c0de_paint/cpaint\n')
+    writeFileSync(join(folder, 'hut.folder.yaml'), '- hut.canvas\n')
+    writeFileSync(join(folder, 'hut.copy.expected.yaml'), 'state: FINISHED\n')
+    writeFileSync(join(folder, 'hut.copy.folder.yaml'), '- hut.nbt\n')
+    const runs = plan(folder).filter((run) => run.program.endsWith('hut.c0de'))
+    expect(runs.map((run) => run.folder)).toEqual([
+      join(folder, 'hut.folder.yaml'),
+      join(folder, 'hut.copy.folder.yaml'),
+    ])
+  })
+
+  it('must hold the expected files in any order', () => {
+    expect(compareFolder(['b.nbt', 'a.canvas'], ['a.canvas', 'b.nbt'])).toEqual([])
+    expect(compareFolder(['a.canvas'], ['a.canvas', 'b.nbt'])).toEqual([
+      'folder: expected the files a.canvas, found a.canvas, b.nbt',
     ])
   })
 })

@@ -1,0 +1,3 @@
+function: check
+parameters:
+  file: well.litematic

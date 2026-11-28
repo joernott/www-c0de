@@ -1,0 +1,9 @@
+# A garden bench, written by hand: three oak stairs between two spruce trapdoors as armrests.
+format: c0de_paint canvas
+version: 1
+palette:
+  - "spruce_trapdoor[facing=west,half=bottom,open=true]"
+  - "oak_stairs[facing=north,half=bottom]"
+  - "spruce_trapdoor[facing=east,half=bottom,open=true]"
+rows:
+  - "0 0 0: 0 1*3 2"

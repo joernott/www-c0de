@@ -37,11 +37,11 @@ layers:
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 5, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 6, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 7, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 6, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 7, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 8, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 9, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 10, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 9, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 10, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 11, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
@@ -51,13 +51,13 @@ layers:
       - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 5, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 5, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 6, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 7, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 8, z: 0, block: 'minecraft:dark_oak_planks' }
-      - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 9, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 10, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 11, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 11, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
@@ -65,7 +65,7 @@ layers:
     blocks:
       - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 4, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 5, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 6, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
@@ -73,22 +73,22 @@ layers:
       - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 11, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 12, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
   - y: 5
     blocks:
       - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 4, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 5, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 5, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 6, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 8, z: 0, block: 'minecraft:dark_oak_planks' }
       - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 11, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 12, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 11, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
   - y: 6
@@ -110,22 +110,7 @@ layers:
     blocks:
       - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 4, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 5, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 6, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 8, z: 0, block: 'minecraft:dark_oak_planks' }
-      - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 11, z: 0, block: 'minecraft:light_blue_stained_glass' }
-      - { x: 12, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
-  - y: 8
-    blocks:
-      - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 4, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 5, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 6, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
@@ -133,7 +118,22 @@ layers:
       - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }
       - { x: 11, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 12, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
+  - y: 8
+    blocks:
+      - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 5, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 6, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 8, z: 0, block: 'minecraft:dark_oak_planks' }
+      - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 10, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 11, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
   - y: 9
@@ -141,13 +141,13 @@ layers:
       - { x: 2, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 5, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 5, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 6, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 7, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 7, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 8, z: 0, block: 'minecraft:dark_oak_planks' }
-      - { x: 9, z: 0, block: 'minecraft:light_blue_stained_glass' }
+      - { x: 9, z: 0, block: 'minecraft:polished_andesite' }
       - { x: 10, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 11, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 11, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 14, z: 0, block: 'minecraft:stone_bricks' }
@@ -157,11 +157,11 @@ layers:
       - { x: 3, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 4, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 5, z: 0, block: 'minecraft:stone_bricks' }
-      - { x: 6, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 7, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 6, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 7, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 8, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 9, z: 0, block: 'minecraft:polished_andesite' }
-      - { x: 10, z: 0, block: 'minecraft:polished_andesite' }
+      - { x: 9, z: 0, block: 'minecraft:stone_bricks' }
+      - { x: 10, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 11, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 12, z: 0, block: 'minecraft:stone_bricks' }
       - { x: 13, z: 0, block: 'minecraft:stone_bricks' }

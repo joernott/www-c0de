@@ -1,0 +1,8 @@
+valid: true
+state: FINISHED
+screen:
+  - 'Building mill.nbt from:'
+  - 2 minecraft:oak_log
+  - 16 minecraft:oak_planks
+  - 9 minecraft:stone_bricks
+  - 8 minecraft:stripped_spruce_log

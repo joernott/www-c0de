@@ -42,9 +42,9 @@ test('the home page shows the screenshot, an example and the tabs', async ({ pag
     .toBe(1280)
   await expect(page.locator('.shiki').first()).toContainText('FUNCTION greet')
   const tabs = page.locator('.tab-overview li')
-  // the tabs of c0de, the eight libraries (c0de/security since c0de 0.6.0, c0de_net/mail since c0de net
-  // 0.4.0, c0de_paint/cpaint since c0de paint 0.1.0) and the tutorials
-  await expect(tabs).toHaveCount(10)
+  // the tabs of c0de, the nine libraries (c0de/security since c0de 0.6.0, c0de_net/mail since c0de net
+  // 0.4.0, c0de_paint/cpaint since c0de paint 0.1.0, c0de_paint/schematics since 0.2.0) and the tutorials
+  await expect(tabs).toHaveCount(11)
   await expect(tabs.first()).toContainText('12 Kapitel')
   await expect(
     page.locator('.mod').first().getByRole('link', { name: 'Dokumentation' }),

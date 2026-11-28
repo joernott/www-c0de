@@ -117,3 +117,9 @@ chapters:
       - bodies
       - shaping-canvases
       - copying-buildings
+      - keeping-canvases
+  - link: /tutorials/libraries/c0de_paint/schematics/
+    label: { en: c0de_paint/schematics, de: c0de_paint/schematics }
+    lessons:
+      - builders-desk
+      - exporting

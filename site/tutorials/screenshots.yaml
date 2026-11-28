@@ -1,7 +1,7 @@
 # The screenshots of the tutorials, written by scripts/screenshots.ts from the marks
 # <!-- screenshot: <id> | <description> --> of the pages. Take them as described in
 # docs/tutorials.md ("Screenshots") and save them as the file; the page shows them then.
-# 87 screenshots, 0 missing.
+# 90 screenshots, 3 missing.
 - id: asking-input
   description: 'the open terminal of the laptop while INPUT waits: "How many
     items?" on the screen and the input line "INPUT items (INTEGER):" with 1000
@@ -405,6 +405,15 @@
     - de/tutorials/libraries/c0de_net/http/home-automation.md
   file: public/tutorials/screenshots/home-automation-lever.webp
   size: 1280x673
+- id: keeping-canvases-gate
+  description: the gate of stone bricks, 5 blocks wide and 5 high, with a lantern
+    hanging from the middle of its lintel, the trigger block 2 blocks west of it
+    and the chest next to the trigger block
+  pages:
+    - tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md
+    - de/tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md
+  file: public/tutorials/screenshots/keeping-canvases-gate.webp
+  size: missing
 - id: keeping-keys-create
   description: the dialog "Create your vault" with the fields Password and Repeat
     filled with dots, and the buttons OK and Cancel
@@ -554,6 +563,25 @@
     - de/tutorials/libraries/c0de/strings/saving-data.md
   file: public/tutorials/screenshots/saving-data-io-block.webp
   size: 1280x673
+- id: schematics-mill
+  description: "the little mill of the schematic, 3 × 3 blocks and 4 high: stone
+    bricks at the bottom, oak planks around an oak log, a ring of stripped
+    spruce logs on top with a gap in its middle, the trigger block, the chest
+    and the laptop with the list next to it"
+  pages:
+    - tutorials/libraries/c0de_paint/schematics/builders-desk.md
+    - de/tutorials/libraries/c0de_paint/schematics/builders-desk.md
+  file: public/tutorials/screenshots/schematics-mill.webp
+  size: missing
+- id: schematics-tower
+  description: the round tower of stone bricks, 5 blocks across and 6 high, built
+    from its schematic with the builder's desk, the laptop next to the trigger
+    block showing "tower.litematic needs:" and "58 minecraft:stone_bricks"
+  pages:
+    - tutorials/libraries/c0de_paint/schematics/exporting.md
+    - de/tutorials/libraries/c0de_paint/schematics/exporting.md
+  file: public/tutorials/screenshots/schematics-tower.webp
+  size: missing
 - id: secret-messages-laptop
   description: "the terminal of the laptop after the run: the typed message and
     key, the secret text and the decoded message"

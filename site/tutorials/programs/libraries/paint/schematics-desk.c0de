@@ -1,0 +1,106 @@
+PROGRAM desk
+NOOP
+INCLUDE c0de/minecraft
+INCLUDE c0de_paint/cpaint
+INCLUDE c0de_paint/schematics
+NOOP
+FUNCTION list
+BEGIN
+    VARIABLE names ARRAY STRING
+    CALL c0de_paint/schematics/SCHEMATIC_LIST
+        RESULT result names
+    CALL CLS
+    CALL PRINT
+        PARAMETER value "Schematics:" ;
+    EACH name names
+    BEGIN
+        CALL PRINT
+            PARAMETER value name ;
+    END EACH
+END FUNCTION
+NOOP
+FUNCTION check
+    PARAMETER file STRING "mill.nbt"
+    RESULT missing HASH INTEGER
+BEGIN
+    VARIABLE items HASH INTEGER
+    VARIABLE count INTEGER
+    CALL c0de_paint/schematics/SCHEMATIC_MATERIALS
+        PARAMETER file file ;
+        RESULT result items
+    CALL c0de_paint/schematics/SCHEMATIC_MISSING
+        PARAMETER file file ;
+        RESULT result missing
+    CALL CLS
+    CALL PRINT
+        PARAMETER value file ⊕ " needs:" ;
+    EACH id items
+    BEGIN
+        CALL PRINT
+            PARAMETER value items[id] ⊕ " " ⊕ id ;
+    END EACH
+    CALL LEN
+        PARAMETER value missing ;
+        RESULT result count
+    IF count = 0 ;
+    BEGIN
+        CALL PRINT
+            PARAMETER value "Everything is on this server." ;
+    END
+    ELSE
+    BEGIN
+        CALL PRINT
+            PARAMETER value "Not on this server:" ;
+        EACH id missing
+        BEGIN
+            CALL PRINT
+                PARAMETER value missing[id] ⊕ " " ⊕ id ;
+        END EACH
+    END IF
+END FUNCTION
+NOOP
+FUNCTION build
+    PARAMETER file STRING "mill.nbt"
+BEGIN
+    VARIABLE swap HASH STRING
+    VARIABLE missing HASH INTEGER
+    VARIABLE plan TYPE c0de_paint/cpaint/CANVAS
+    VARIABLE items HASH INTEGER
+    VARIABLE site STRUCT c0de/minecraft/POSITION
+    VARIABLE chest STRUCT c0de/minecraft/POSITION
+    ASSIGN swap["create:andesite_casing"] "stripped_spruce_log" ;
+    ASSIGN swap["create:shaft"] "oak_log" ;
+    CALL c0de_paint/schematics/SCHEMATIC_MISSING
+        PARAMETER file file ;
+        PARAMETER replace swap ;
+        RESULT result missing
+    EACH id missing
+    BEGIN
+        ASSIGN swap[id] "" ;
+    END EACH
+    CALL c0de_paint/schematics/SCHEMATIC_LOAD
+        PARAMETER file file ;
+        PARAMETER replace swap ;
+        RESULT result plan
+    CALL c0de_paint/cpaint/CANVAS_ITEMS
+        PARAMETER canvas plan ;
+        RESULT result items
+    CALL CLS
+    CALL PRINT
+        PARAMETER value "Building " ⊕ file ⊕ " from:" ;
+    EACH id items
+    BEGIN
+        CALL PRINT
+            PARAMETER value items[id] ⊕ " " ⊕ id ;
+    END EACH
+    ASSIGN site.x PID.x + 2 ;
+    ASSIGN site.y PID.y ;
+    ASSIGN site.z PID.z ;
+    ASSIGN chest.x PID.x - 2 ;
+    ASSIGN chest.y PID.y ;
+    ASSIGN chest.z PID.z ;
+    CALL c0de_paint/cpaint/RENDER_CANVAS
+        PARAMETER canvas plan ;
+        PARAMETER position site ;
+        PARAMETER input chest ;
+END FUNCTION
