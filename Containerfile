@@ -14,6 +14,9 @@ WORKDIR /src/site
 COPY site/package.json site/package-lock.json ./
 RUN npm ci
 COPY site/ ./
+# The heap of Node depends on the memory of the machine; the build of the site needs more than it
+# gets on the development VM (11 GB) since sprint 16, so it is fixed at the size of the runners
+ENV NODE_OPTIONS=--max-old-space-size=4096
 RUN mkdir -p ../internal/site/dist && npm run build
 
 FROM docker.io/library/golang:1.27.3-trixie AS server
