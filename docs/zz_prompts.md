@@ -330,3 +330,5 @@ There is one other detail I want to add to the website in this release: Whenever
 Go ahead with the release once the tests are green
 
 The tag has been pushed and the workflows succeeded and the server has been updated
+
+The tag has been pushed, continue with www-c0de

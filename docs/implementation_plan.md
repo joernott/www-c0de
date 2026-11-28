@@ -54,6 +54,7 @@ A task is done when
 | 13 | c0de 0.6.0 and c0de net 0.4.0 | The site shows c0de 0.6.0 (security, the vault, block data, MOVE_ITEMS with filters, COMMAND, regular expressions, handbooks without Patchouli) and c0de net 0.4.0, with recipes for every new function (released as 0.9.0 with c0de 0.6.2 and c0de net 0.4.0, the library c0de_net/mail and its recipes) | ✅ |
 | 14 | Fonts without layout shifts | The pages don't jump when the web fonts arrive late |  |
 | 15 | c0de 0.7.1 and c0de paint 0.1.0 | The site shows c0de 0.7.1 with the library types and the library c0de_paint/cpaint with its handbook, recipes tested with its runner library, and screenshots  (released as 0.10.0 with c0de 0.7.1, c0de net 0.4.0 and c0de paint 0.1.0, and the download of the programs) | ✅ |
+| 16 | c0de 0.7.2 and c0de paint 0.2.0 | The site shows c0de 0.7.2 and c0de paint 0.2.0: the new library c0de_paint/schematics in its own tab, the canvas files of c0de_paint/cpaint, recipes for both tested with the runner library |  |
 
 ## Sprint 0: Concept and plan
 
@@ -292,6 +293,17 @@ A task is done when
 | 15.6 | Screenshots of the recipes and of the handbook of c0de paint in the game: marks in `screenshots.yaml`, the screenshot world gets c0de paint and the new sheets (`build_new`).   Done on 2026-11-23: the sheets 104 to 126 built on the Fabric test server (the timer block no longer set to the program; the sunset got a screenshot of its own); the user took the 13 screenshots, converted to WebP with `cwebp -q 85 -resize 1280 0` on the VM. The pictures of the handbook of c0de paint belong to its task 8.1.1. | ✅ |
 | 15.7 | Review on the VM: Playwright, Lighthouse, link check, program runs; the screenshots are taken in the game. Release, when the user asks for it (after c0de paint 0.1.0).   Reviewed on 2026-11-22 on the VM (sprint-15 at 396d92c): 129 unit tests, lint, 343 of 343 program runs, 126 end-to-end tests passed and 8 skipped (3D and the API in Firefox), the Lighthouse assertions passed; CI green. Open: the 13 missing screenshots (all of c0de paint, 15.6) and the release.  Done on 2026-11-24 (sprint-15 at 2cb3b47): 130 unit tests, lint, 343 of 343 program runs, 128 end-to-end tests passed and 8 skipped, the Lighthouse assertions passed; CI green. Released as 0.10.0. | ✅ |
 | 15.8 | Download of the programs: next to the switch Text/3D, a link downloads the program as the YAML file of the c0de disk (`<name>.yaml`, as the disk drive saves it to the folder `c0de` of the client); the import writes `<hash>.yaml` next to the scene (`ProgramFiles.java` with the classes of the runner). Unit test of `programView`, end-to-end test of the download.    Done on 2026-11-24: 224 of 225 programs have a file (the program of the lesson Errors has errors on purpose and no download); the Java stage of the image is a JDK now, because the JRE cannot run a source file. | ✅ |
+
+## Sprint 16: c0de 0.7.2 and c0de paint 0.2.0
+
+**Goal:** the site shows c0de 0.7.2 (long programs on several disks) and c0de paint 0.2.0 (c0de paint sprint 9): the BLOCK element `data`, CANVAS_ITEMS, the canvas files SAVE_CANVAS and LOAD_CANVAS, and the new library c0de_paint/schematics, which reads schematics of Litematica, Create and Axiom, lists the items to build them and the blocks a server lacks, and exports canvases. Requested by the user on 2026-11-28 ("wait until the c0de-paint changes are done and incorporate their documentation as well"; the tag v0.2.0 was pushed the same day). Until the release workflow of c0de paint has attached its runner library, the tests use its working copy (`--local c0de_paint=…`).
+
+| Task | Description | Done |
+|---|---|:---:|
+| 16.1 | Sources: c0de at `v0.7.2`, c0de paint at `v0.2.0`; its description on the home page in English and German names schematics; the version texts say 0.7.2; all programs pass with the new runners. |  |
+| 16.2 | The tab c0de_paint/schematics (a new colour `lib9` in light and dark mode) with the functions of the section Schematics; its overview links to Getting started, Errors and Examples of the tab c0de_paint/cpaint, which they share (like c0de_net/mail). The tab c0de_paint/cpaint gets the section Canvas files. English and German; the end-to-end tests expect the new tab. |  |
+| 16.3 | Recipes: **Schematics** (SCHEMATIC_LIST, SCHEMATIC_MATERIALS, SCHEMATIC_MISSING, SCHEMATIC_LOAD with `replace`, EXPORT_SCHEMATIC) and **Keeping canvases** (SAVE_CANVAS, LOAD_CANVAS, the file format), English and German, with exercises; the programs run with the runner library of c0de paint and a folder of test schematics (`-Dc0depaint.schematics`, a fresh copy per run). The recipes of cpaint follow the changes of 0.2.0 where they touch them (BLOCK `data`, CANVAS_ITEMS, the default `canvasMax` 255). The coverage check requires all functions. |  |
+| 16.4 | Review on the VM: unit tests, lint, program runs, Playwright, Lighthouse, link check; CI green. Release when the user asks for it. |  |
 
 ## Risks
 
