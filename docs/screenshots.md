@@ -6001,7 +6001,7 @@ END FUNCTION
 
 `site/tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md`
 
-### [ ] keeping-canvases-gate
+### [x] keeping-canvases-gate
 
 the gate of stone bricks, 5 blocks wide and 5 high, with a lantern hanging from the middle of its lintel, the trigger block 2 blocks west of it and the chest next to the trigger block
 

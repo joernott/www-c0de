@@ -338,3 +338,7 @@ Restart the VM server and build the new screenshot sheets. Please point me to th
 I am always using the clients provided by the respective mods run scripts. To complete the screenshots, I need the create mod, both on the server and client. For 1.21.1, create only exists for Neoforge. I started the forge client and installed the mod. Please prepare the forge server, install the sheets and mod, so I can take the screenshot
 
 Screenshots are done, stop the servers. You can find the screenshots in the run folder of c0de-paint
+
+Please start the fabric serer again. I built the gate but didn't take the screenshot
+
+The gate screenshot actually exists in the fabric client screenshots folder of c0de-paint it is named keeping-canvases-gate.png

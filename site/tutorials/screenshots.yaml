@@ -1,7 +1,7 @@
 # The screenshots of the tutorials, written by scripts/screenshots.ts from the marks
 # <!-- screenshot: <id> | <description> --> of the pages. Take them as described in
 # docs/tutorials.md ("Screenshots") and save them as the file; the page shows them then.
-# 90 screenshots, 1 missing.
+# 90 screenshots, 0 missing.
 - id: asking-input
   description: 'the open terminal of the laptop while INPUT waits: "How many
     items?" on the screen and the input line "INPUT items (INTEGER):" with 1000
@@ -413,7 +413,7 @@
     - tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md
     - de/tutorials/libraries/c0de_paint/cpaint/keeping-canvases.md
   file: public/tutorials/screenshots/keeping-canvases-gate.webp
-  size: missing
+  size: 1280x673
 - id: keeping-keys-create
   description: the dialog "Create your vault" with the fields Password and Repeat
     filled with dots, and the buttons OK and Cancel
