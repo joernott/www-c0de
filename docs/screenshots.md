@@ -4,7 +4,7 @@ The screenshots of the tutorials (task 7.1.1), taken as [tutorials.md](tutorials
 
 The world: every program is on its own sheet of the c0de dimension, built by the datapack of `contrib/screenshots/` (see its README). Sheet 0 is empty, and an empty sheet lies between two programs. North of every sheet, at z = -3 from x + 5 on: a trigger block with a stone button, a debug trigger block with a laptop, a timer block with a lever that is on (so it is paused), an I/O block, a disk drive and a gray shulker box with a stack of variable, constant and literal items and a disk; behind them, at z = -6, a display wall of 4 × 3 blocks in a frame of iron blocks. The trigger block and the debug trigger block are set to the program and the function of its test; the timer block is not set to a program.
 
-90 screenshots, 66 programs on the sheets 2 to 132. The sheets of the programs never change; new screenshots are added at the end of this list, and their programs get the next free sheets. Not built yet: the sheets 128, 130, 132; `function c0de_screenshots:build_new` builds them (contrib/screenshots/README.md).
+90 screenshots, 66 programs on the sheets 2 to 132. The sheets of the programs never change; new screenshots are added at the end of this list, and their programs get the next free sheets. All sheets are built.
 
 ## Before you start
 
@@ -6006,7 +6006,7 @@ END FUNCTION
 the gate of stone bricks, 5 blocks wide and 5 high, with a lantern hanging from the middle of its lintel, the trigger block 2 blocks west of it and the chest next to the trigger block
 
 - Program **gate**, function `design` (`site/tutorials/programs/libraries/paint/canvas-files-gate.c0de`)
-- Sheet 128, x = 4096 – not built yet: `/function c0de_screenshots:build_new`
+- Sheet 128, x = 4096
 
 ```c0de
 PROGRAM gate
@@ -6105,7 +6105,7 @@ END FUNCTION
 the little mill of the schematic, 3 × 3 blocks and 4 high: stone bricks at the bottom, oak planks around an oak log, a ring of stripped spruce logs on top with a gap in its middle, the trigger block, the chest and the laptop with the list next to it
 
 - Program **desk**, function `list` (`site/tutorials/programs/libraries/paint/schematics-desk.c0de`)
-- Sheet 130, x = 4160 – not built yet: `/function c0de_screenshots:build_new`
+- Sheet 130, x = 4160
 
 ```c0de
 PROGRAM desk
@@ -6225,7 +6225,7 @@ END FUNCTION
 the round tower of stone bricks, 5 blocks across and 6 high, built from its schematic with the builder's desk, the laptop next to the trigger block showing "tower.litematic needs:" and "58 minecraft:stone_bricks"
 
 - Program **export**, function `export` (`site/tutorials/programs/libraries/paint/schematics-export.c0de`)
-- Sheet 132, x = 4224 – not built yet: `/function c0de_screenshots:build_new`
+- Sheet 132, x = 4224
 
 ```c0de
 PROGRAM export

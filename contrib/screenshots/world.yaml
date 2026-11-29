@@ -195,10 +195,13 @@ programs:
     built: 2026-11-23
   - file: tutorials/programs/libraries/paint/canvas-files-gate.c0de
     sheet: 128
+    built: 2026-11-29
   - file: tutorials/programs/libraries/paint/schematics-desk.c0de
     sheet: 130
+    built: 2026-11-29
   - file: tutorials/programs/libraries/paint/schematics-export.c0de
     sheet: 132
+    built: 2026-11-29
 shots:
   - before-you-start-new-world
   - before-you-start-creative-tab

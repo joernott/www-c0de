@@ -21177,7 +21177,7 @@ programs:
     function: design
     sheet: 128
     x: 4096
-    built: null
+    built: 2026-11-29
     code: |
       PROGRAM gate
       NOOP
@@ -21514,7 +21514,7 @@ programs:
     function: list
     sheet: 130
     x: 4160
-    built: null
+    built: 2026-11-29
     code: |
       PROGRAM desk
       NOOP
@@ -21891,7 +21891,7 @@ programs:
     function: export
     sheet: 132
     x: 4224
-    built: null
+    built: 2026-11-29
     code: |
       PROGRAM export
       NOOP
