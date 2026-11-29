@@ -1,7 +1,7 @@
 # The screenshots of the tutorials, written by scripts/screenshots.ts from the marks
 # <!-- screenshot: <id> | <description> --> of the pages. Take them as described in
 # docs/tutorials.md ("Screenshots") and save them as the file; the page shows them then.
-# 90 screenshots, 3 missing.
+# 90 screenshots, 1 missing.
 - id: asking-input
   description: 'the open terminal of the laptop while INPUT waits: "How many
     items?" on the screen and the input line "INPUT items (INTEGER):" with 1000
@@ -572,7 +572,7 @@
     - tutorials/libraries/c0de_paint/schematics/builders-desk.md
     - de/tutorials/libraries/c0de_paint/schematics/builders-desk.md
   file: public/tutorials/screenshots/schematics-mill.webp
-  size: missing
+  size: 1280x673
 - id: schematics-tower
   description: the round tower of stone bricks, 5 blocks across and 6 high, built
     from its schematic with the builder's desk, the laptop next to the trigger
@@ -581,7 +581,7 @@
     - tutorials/libraries/c0de_paint/schematics/exporting.md
     - de/tutorials/libraries/c0de_paint/schematics/exporting.md
   file: public/tutorials/screenshots/schematics-tower.webp
-  size: missing
+  size: 1280x673
 - id: secret-messages-laptop
   description: "the terminal of the laptop after the run: the typed message and
     key, the secret text and the decoded message"

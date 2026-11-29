@@ -332,3 +332,9 @@ Go ahead with the release once the tests are green
 The tag has been pushed and the workflows succeeded and the server has been updated
 
 The tag has been pushed, continue with www-c0de
+
+Restart the VM server and build the new screenshot sheets. Please point me to the nbt file director, so I can place the needed file into the schematic folder
+
+I am always using the clients provided by the respective mods run scripts. To complete the screenshots, I need the create mod, both on the server and client. For 1.21.1, create only exists for Neoforge. I started the forge client and installed the mod. Please prepare the forge server, install the sheets and mod, so I can take the screenshot
+
+Screenshots are done, stop the servers. You can find the screenshots in the run folder of c0de-paint

@@ -6100,7 +6100,7 @@ END FUNCTION
 
 `site/tutorials/libraries/c0de_paint/schematics/builders-desk.md`
 
-### [ ] schematics-mill
+### [x] schematics-mill
 
 the little mill of the schematic, 3 × 3 blocks and 4 high: stone bricks at the bottom, oak planks around an oak log, a ring of stripped spruce logs on top with a gap in its middle, the trigger block, the chest and the laptop with the list next to it
 
@@ -6220,7 +6220,7 @@ END FUNCTION
 
 `site/tutorials/libraries/c0de_paint/schematics/exporting.md`
 
-### [ ] schematics-tower
+### [x] schematics-tower
 
 the round tower of stone bricks, 5 blocks across and 6 high, built from its schematic with the builder's desk, the laptop next to the trigger block showing "tower.litematic needs:" and "58 minecraft:stone_bricks"
 
