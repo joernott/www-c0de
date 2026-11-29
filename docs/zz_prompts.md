@@ -342,3 +342,5 @@ Screenshots are done, stop the servers. You can find the screenshots in the run 
 Please start the fabric serer again. I built the gate but didn't take the screenshot
 
 The gate screenshot actually exists in the fabric client screenshots folder of c0de-paint it is named keeping-canvases-gate.png
+
+Go ahead with the release once the tests are green
